@@ -1,9 +1,11 @@
-# HERMIT — specification v0.1
+# HERMIT — specification
 
 A self-reliant BTC data engine. It collects its own data, keeps its own history, computes its own metrics, and
 publishes one pack. It depends on no other aikeluargalee-tech repository, and on no page we own.
 
-Status: spec only. No code until this is agreed.
+**Status: v0.1 built and live** — `https://aikeluargalee-tech.github.io/btc-hermit/` · repo `btc-hermit` · this document
+now describes what exists, with the measured facts that shaped it. Sections marked **not built** are deferred, not
+forgotten.
 
 ---
 
@@ -12,121 +14,140 @@ Status: spec only. No code until this is agreed.
 **HERMIT makes no HTTP request to any `aikeluargalee-tech.github.io` URL, and reads no artifact produced by another of
 our repos.** Third-party data APIs are its suppliers; our other repos are not.
 
-This is enforced by a test that greps the tree for the string `aikeluargalee-tech.github.io` and fails the build if it
-appears anywhere outside this document. A hermit that phones home is not a hermit.
+Enforced by `tests/test_rules.py::test_no_own_artifacts`, which fails the build if the string appears in any `.py`,
+`.yml`, `.html` file. The forbidden host is assembled from parts in the checker so the checker does not flag itself.
 
 ## 2 · Non-goals
 
 - Not a desk. No opinions, no probabilities, no verdicts.
 - Not a backtester.
 - Not a replacement for the AI you paste into — it feeds it.
-- No writes upstream. HERMIT is read-only against every supplier.
+- No writes upstream. Read-only against every supplier.
 
-## 3 · Hosting, stage 1: GitHub Actions
+## 3 · Hosting
 
-Runs from GitHub now, moves to a VPS later without code changes. Consequences to accept and record:
+Stage 1: **GitHub Actions**, hourly at `:11`, plus manual dispatch. Stage 2 (VPS) is deferred; nothing in the code
+assumes GitHub, but the scheduler does.
 
-- **GitHub throttles cron on quiet repos** — proven on two of our own. Freshness will drift; the pack must label it
-  rather than hide it (it already has the mechanism: per-source status, drift flag, PARTIAL badge).
-- **Binance returns 451 to US runners.** So Binance is *not* a stage-1 supplier. Venues that answer from GitHub are
-  used instead; the set is discovered by probe, not assumed.
+Measured consequences, 2026-12-01, from `probe.py` on both hosts (recorded in `SOURCES.md`):
 
-### The probe (first thing built)
+| fact | measured |
+|---|---|
+| Binance klines | **451** on GitHub runners (US) — excluded by design |
+| Bybit | 403 from both hosts (CloudFront block) — excluded |
+| OKX, Coinbase, Kraken, Deribit, DefiLlama | 200 on both — used |
+| CoinMetrics community | 200 for a subset; **403 for `SOPR` and `CapRealUSD`** |
+| FRED | 400 without a key — needs `FRED_API_KEY` |
 
-`probe.py` prints, for each candidate endpoint: HTTP status, latency, and a one-line sample. It answers "what can this
-host actually reach" with evidence. Stage-1 venue list is then chosen from the probe's output, and recorded in
-`SOURCES.md` with the date it was measured.
-
-Candidates: OKX · Coinbase · Kraken · Bybit · Deribit · FRED · DefiLlama · CoinMetrics community · Binance (expected 451).
+GitHub throttles cron on quiet repos. HERMIT does not fight that: it labels staleness and degrades to `PARTIAL`.
 
 ## 4 · What v0.1 collects
 
-| domain | supplier | fields | notes |
-|---|---|---|---|
-| price / structure | one spot venue + one perp venue | 1D/4H/1H klines | own EMA/SMA/ATR/ADX/RSI computed, not borrowed |
-| derivatives | perp venue + Deribit | funding, OI, basis, IV, 25d skew | funding percentiles need own history → start accumulating on day 1 |
-| macro | FRED | DGS10, DFII10, DTWEXBGS, VIXCLS, SP500 | free key, one env var |
-| stablecoins | DefiLlama | total supply, 7d/30d change | free |
-| on-chain | CoinMetrics community | CapRealUSD, CapMVRVCur, SOPR, AdrActCnt, IssTotUSD | free, lags ~1 day; label the lag |
-| ETF netflow | none | — | `UNAVAILABLE — no free source`. Not synthesised. |
-| liquidation heatmap | none | — | `UNAVAILABLE — paid source`. Not synthesised. |
-| exchange netflow | none | — | `UNAVAILABLE — paid source`. Not synthesised. |
+| domain | supplier | fields |
+|---|---|---|
+| price / structure | OKX (`1Dutc`, `4H`, `1H`, confirmed bars only) | klines; failover to Coinbase (1D, 1H) and Kraken (4H) |
+| cross-check | Coinbase, Kraken | spot tickers, same-session comparison |
+| derivatives | OKX + Deribit | funding, open interest, perp basis, ATM IV, wing IV spread, option OI |
+| macro | FRED | `DGS10`, `DFII10`, `DTWEXBGS`, `VIXCLS`, `SP500` |
+| stablecoins | DefiLlama | total pegged-USD supply, accumulating |
+| on-chain | CoinMetrics community | `CapMVRVCur`, `CapMrktCurUSD`, `PriceUSD`, `AdrActCnt`, `IssTotUSD` |
+| ETF netflow | none | `UNAVAILABLE — no free source`. Not synthesised. |
+| exchange netflow | none | `UNAVAILABLE — paid source only` |
+| liquidation heatmap | none | `UNAVAILABLE — paid source only` |
+| SOPR, realised cap | refused by free tier | `UNAVAILABLE`; realised price is **derived** as price ÷ MVRV and labelled |
 
-Three permanent gaps, printed as gaps. That is the price of independence, and it is cheaper than a subscription you
-have not decided to buy.
+Three permanent gaps, printed as gaps. That is the price of independence.
+
+**Failover is tested, not hoped for:** `HERMIT_FORCE_FAIL=okx python run.py --once` routes 1D/1H to Coinbase and 4H to
+Kraken and still publishes. Failover venues drop their unfinished candle — Coinbase and Kraken always return one, and an
+unclosed bar in ATR or RSI is the exact silent error this project exists to avoid.
 
 ## 5 · Store
 
-SQLite, one file, append-only. Every row carries `ts_utc` (ISO, second precision) and `source`.
+SQLite, one file (`hermit.db`), committed each build. Append-only. Times are Unix seconds (UTC).
 
 ```
-klines        venue, symbol, interval, ts_utc, o,h,l,c,v      PK(venue,symbol,interval,ts_utc)
-funding       venue, symbol, ts_utc, rate_pct                  PK(venue,symbol,ts_utc)
-open_interest venue, symbol, ts_utc, oi_btc, oi_usd            PK(venue,symbol,ts_utc)
-macro         series_id, ts_utc, value                         PK(series_id,ts_utc)
-stablecoin    asset, ts_utc, supply                            PK(asset,ts_utc)
-onchain       metric, ts_utc, value                            PK(metric,ts_utc)
-deribit       kind, ts_utc, payload_json                       PK(kind,ts_utc)
-builds        ts_utc, pack_bytes, status, notes
+klines         venue, symbol, interval, ts, o, h, l, c, v     PK(venue,symbol,interval,ts)
+funding        venue, symbol, ts, rate_pct                    PK(venue,symbol,ts)
+open_interest  venue, symbol, ts, oi_btc, oi_usd              PK(venue,symbol,ts)
+macro          series_id, ts, value                           PK(series_id,ts)
+stablecoin     asset, ts, supply_usd                          PK(asset,ts)
+onchain        metric, ts, value                              PK(metric,ts)
+builds         ts, status, pack_bytes, notes                  PK(ts)
 ```
 
-Rules: never UPDATE a historical row; a corrected value is a new row with a later `ts_utc` and a note. Deletes are not
-part of the design. The database is the asset — backed up on every build to a dated file, and the backup is part of the
-repo's release artifacts, not the repo.
+Rules: no UPDATE of a historical row; a correction is a new row with a later `ts`. A row stamped in the future is a bug,
+not a prediction — `test_no_future_stamps` fails the build on one (this caught OKX's `fundingTime`, which is the *next*
+settlement and produced a negative age).
 
-## 6 · What is computed, not borrowed
+## 6 · What is computed here
 
-- **Indicators** from own klines: SMA/EMA (21/50/200), ATR14, ADX14, RSI14, realised vol 30d, range high/low.
-- **Derivatives context** from own rows: funding 90-day percentile, OI change 24h/7d, basis.
-- **Macro deltas** from FRED series directly: 10Y level and 5d change, real yield, DXY 5d change, BTC–SPX correlation
-  computed from own price + SPX series.
-- **On-chain** as supplied by CoinMetrics, with its lag stated. No derived "cycle score" — that would be an opinion.
+- **Indicators** from own bars: SMA50, SMA200, EMA21, ATR14, ADX14 (Wilder), RSI14, realised vol 30d, 20-bar range.
+- **Derivatives context**: funding annualised and its percentile once 90 samples exist, OI 24h change, perp basis.
+- **Macro**: 5-day changes; BTC–SPX correlation computed from own price and SPX series; broad dollar labelled
+  `DTWEXBGS — not DXY` because the two indices differ by ~20 points and would otherwise read as a false conflict.
+- **Convention**: indicators use **closed UTC bars only**. The forming day is excluded, which is why HERMIT's 1D RSI
+  (29.4) differs from a feed that includes an unfinished candle (35.3). Stated in the pack so a reviewer can explain the
+  gap rather than suspect a fault.
 
-Anything that needs history longer than the store holds is either backfilled explicitly (one dated backfill script,
-recorded in `SOURCES.md`) or printed as `INSUFFICIENT HISTORY — n days in store, need N`. Never extrapolated.
+Anything needing more history than the store holds prints `INSUFFICIENT HISTORY — n samples, need N`. Never
+extrapolated, never backfilled silently.
 
 ## 7 · Pack
 
-Same shape you already paste: prompt first, then sections, then COMPARABILITY, with one as-of stamp set to the oldest
-input. Section names change to reflect the new suppliers:
+Prompt first, then five data sections, then comparability, one as-of stamp set to the **oldest** input.
 
 ```
 1 CYCLE     · CoinMetrics · daily
 2 STRUCTURE · own klines · 1D/4H
-3 DERIVS    · own funding/OI + Deribit · 8h
+3 DERIVS    · OKX + Deribit
 4 MACRO     · FRED · daily
-5 FLOWS     · DefiLlama · daily   (ETF/liquidations/netflow: UNAVAILABLE — reason)
+5 FLOWS     · DefiLlama · daily   (three gaps named, not zeroed)
 6 COMPARABILITY
 ```
 
-Prompt starts at **v2.0**: data provenance changed materially, so verdicts are not comparable with MONOCLE v1.x.
+Prompt is **v2.0**: new engine, new provenance, so verdicts are not comparable with MONOCLE v1.x.
+
+Comparability rules: spot across venues only when sampled within 30 minutes (`AGREE`/`CONFLICT`); on-chain daily price
+never compared against intraday spot; funding never compared across venues. Badge reads `COMPLETE` only when every
+section is inside its freshness tolerance — a stale feed under a `COMPLETE` badge is the quiet lie this project exists
+to prevent.
 
 ## 8 · Operations
 
-- `install.sh` — venv, deps (stdlib + requests), `.env` template, cron/Task Scheduler snippet.
-- `run.py --once` — one collect → compute → pack cycle. Idempotent.
-- `run.py --serve` — small HTTP server for the VPS stage (not used on GitHub).
-- `systemd/` units for the VPS stage, unused now but written now so the move is a copy, not a rewrite.
-- Health: `run.py --check` prints source statuses, store sizes, last build, and fails if any supplier was skipped
-  without being labelled.
+| file | role |
+|---|---|
+| `sources.py` | collectors, one function per supplier, plus failover (note: the spec's original `collect/` became `sources.py`) |
+| `store.py` | append-only SQLite |
+| `compute.py` | indicators from stored bars |
+| `pack.py` | sections, flags, comparability |
+| `run.py` | `--once` · `--check` · `--probe` |
+| `probe.py` | what the host can actually reach |
+| `tests/test_rules.py` | six rules, run in CI before the commit step |
+| `PROMPT2-plan.md` | the second prompt: preparation, conditional triggers, traceability |
 
-## 9 · Acceptance for v0.1
+**Not built:** `install.sh`, `run.py --serve`, `systemd/` units — all belong to the VPS stage and are written then, not
+now, so there is no dead scaffolding to maintain.
 
-1. `probe.py` output committed to `SOURCES.md` with a date.
-2. `run.py --once` produces `pack.md` twice in a row, byte-identical when the suppliers have not changed.
-3. A test asserts no `aikeluargalee-tech.github.io` string in the tree.
-4. A test asserts every `UNAVAILABLE` line carries a reason.
-5. The store survives a fresh clone + backfill and produces the same pack as the original store for the same inputs.
-6. Pack renders on Pages with status chips and a copy button, as MONOCLE does.
+## 9 · Acceptance — state at v0.1
 
-## 10 · Migration
+| criterion | state |
+|---|---|
+| probe output recorded with a date | **met** — `SOURCES.md`, 2026-12-01, both hosts |
+| two builds with unchanged inputs are identical | **met** — `test_pack_deterministic` (body, not the build stamp) |
+| test forbids our own published hosts | **met** |
+| every `UNAVAILABLE` states a reason | **met** |
+| fresh clone + backfill reproduces the pack | **not met** — the store is committed, so this path is untested |
+| page renders with chips and copy | **met** — Pages, verified live |
 
-MONOCLE keeps running. HERMIT publishes beside it. When HERMIT has produced a pack on its own for **seven consecutive
-days**, MONOCLE is retired — repo kept, page kept, declared frozen. Until then, neither is canonical, and the pack
-carries its engine name so a paste is never ambiguous.
+## 10 · Migration to canonical
 
-## 11 · Open, to be decided later
+`PARALLEL.md` is the clock. MONOCLE keeps publishing until HERMIT has seven consecutive days and: no `UNAVAILABLE` in
+CYCLE/STRUCTURE/DERIVS/MACRO, no rule failure, and at least one day where a supplier failed and the pack still
+published correctly. Then MONOCLE is frozen — repo and page kept, README marked.
 
-- VPS region and provider (needs a non-US IP for Binance, and for independence from GitHub's scheduler).
-- Whether to buy one paid feed for ETF netflow — the only gap that materially changes the cycle read.
-- Whether PAGE hosting moves from GitHub Pages to the VPS once it exists.
+## 11 · Open
+
+- **VPS** (region non-US, for Binance and for independence from GitHub's scheduler).
+- **One paid feed** for ETF netflow — the only gap that materially changes a cycle read.
+- **Page hosting** moves with the VPS, or stays on Pages as a static host.
