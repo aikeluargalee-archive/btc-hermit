@@ -8,22 +8,22 @@
       "id": "cycle",
       "title": "1 CYCLE · CoinMetrics · daily",
       "stamp": 1795996800,
-      "age_h": 36.3,
+      "age_h": 40.5,
       "status": "OK",
       "missing": []
     },
     {
       "id": "structure",
       "title": "2 STRUCTURE · own klines · 1D/4H",
-      "stamp": 1796122800,
-      "age_h": 1.3,
+      "stamp": 1796137200,
+      "age_h": 1.5,
       "status": "OK",
       "missing": []
     },
     {
       "id": "derivs",
       "title": "3 DERIVS · OKX + Deribit",
-      "stamp": 1796127298,
+      "stamp": 1796142551,
       "age_h": 0.0,
       "status": "OK",
       "missing": []
@@ -32,14 +32,14 @@
       "id": "macro",
       "title": "4 MACRO · FRED · daily",
       "stamp": 1795996800,
-      "age_h": 36.3,
+      "age_h": 40.5,
       "status": "OK",
       "missing": []
     },
     {
       "id": "flows",
       "title": "5 FLOWS · DefiLlama · daily",
-      "stamp": 1796127302,
+      "stamp": 1796142555,
       "age_h": 0.0,
       "status": "OK",
       "missing": [
@@ -54,13 +54,13 @@
     "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
   ],
   "store": {
-    "klines": 2003,
-    "funding": 2,
-    "open_interest": 4,
-    "macro": 287,
-    "stablecoin": 4,
+    "klines": 2010,
+    "funding": 3,
+    "open_interest": 5,
+    "macro": 288,
+    "stablecoin": 5,
     "onchain": 2000
   },
-  "built": "2026-12-01 12:15:02 UTC / 2026-12-01 20:15:02 SGT",
+  "built": "2026-12-01 16:29:15 UTC / 2026-12-02 00:29:15 SGT",
   "prompt_version": "prompt v2.0"
 }
