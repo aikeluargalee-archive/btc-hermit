@@ -29,9 +29,9 @@ def collect(con, progress=print):
     """Run every collector, keep the results, never abort the build on one failure."""
     extras = {}
     jobs = [
-        ("okx-1D", lambda: sources.okx_klines(con, "1Dutc", 400)),
-        ("okx-4H", lambda: sources.okx_klines(con, "4H", 400)),
-        ("okx-1H", lambda: sources.okx_klines(con, "1H", 400)),
+        ("1D", lambda: sources.klines_with_failover(con, "1Dutc", progress)),
+        ("4H", lambda: sources.klines_with_failover(con, "4H", progress)),
+        ("1H", lambda: sources.klines_with_failover(con, "1H", progress)),
         ("coinbase-spot", lambda: sources.coinbase_spot(con)),
         ("kraken-spot", lambda: sources.kraken_spot(con)),
         ("okx-derivs", lambda: sources.okx_funding_oi(con)),
@@ -98,6 +98,16 @@ def run_check():
         print(f"  last build: {pack.dual(ts=b[0])} · {b[1]} · {b[2]:,} bytes")
     else:
         print("  last build: none")
+    days = con.execute("SELECT DISTINCT date(ts,'unixepoch') FROM builds ORDER BY 1 DESC LIMIT 14").fetchall()
+    streak = 0
+    for i, (d,) in enumerate(days):
+        if i == 0 or (datetime.fromisoformat(days[i - 1][0]) - datetime.fromisoformat(d)).days == 1:
+            streak += 1
+        else:
+            break
+    print(f"  parallel run: {streak} consecutive day(s) published (need 7) · "
+          f"latest {days[0][0] if days else 'none'}")
+
     probs = rule_test()
     if probs:
         print("  RULE VIOLATION — these files reference our own published artifacts:")

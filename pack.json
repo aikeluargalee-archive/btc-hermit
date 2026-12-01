@@ -23,7 +23,7 @@
     {
       "id": "derivs",
       "title": "3 DERIVS · OKX + Deribit",
-      "stamp": 1796126990,
+      "stamp": 1796127273,
       "age_h": 0.0,
       "status": "OK",
       "missing": []
@@ -39,7 +39,7 @@
     {
       "id": "flows",
       "title": "5 FLOWS · DefiLlama · daily",
-      "stamp": 1796126995,
+      "stamp": 1796127278,
       "age_h": 0.0,
       "status": "OK",
       "missing": [
@@ -54,13 +54,13 @@
     "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
   ],
   "store": {
-    "klines": 1226,
+    "klines": 2001,
     "funding": 2,
-    "open_interest": 14,
+    "open_interest": 3,
     "macro": 287,
-    "stablecoin": 14,
+    "stablecoin": 3,
     "onchain": 2000
   },
-  "built": "2026-12-01 12:09:56 UTC / 2026-12-01 20:09:56 SGT",
+  "built": "2026-12-01 12:14:39 UTC / 2026-12-01 20:14:39 SGT",
   "prompt_version": "prompt v2.0"
 }

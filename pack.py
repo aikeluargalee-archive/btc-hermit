@@ -49,7 +49,16 @@ def chg(series, periods=30):
     return "UNAVAILABLE" if v is None else f"{v:+.1f}%"
 
 
-def bars(con, venue, symbol, interval, limit=400):
+def bars(con, interval, limit=400):
+    """Bars for an interval from whichever venue currently holds the newest one.
+
+    FAILOVER.md: OKX is primary; Kraken and Coinbase exist so a single venue outage cannot blank structure.
+    """
+    row = con.execute("SELECT venue, symbol, MAX(ts) FROM klines WHERE interval=? GROUP BY venue, symbol "
+                      "ORDER BY MAX(ts) DESC LIMIT 1", (interval,)).fetchone()
+    if not row:
+        return []
+    venue, symbol, _ = row
     rows = con.execute(
         "SELECT ts,o,h,l,c FROM klines WHERE venue=? AND symbol=? AND interval=? ORDER BY ts DESC LIMIT ?",
         (venue, symbol, interval, limit)).fetchall()
@@ -105,9 +114,9 @@ def section_cycle(con):
 
 
 def section_structure(con):
-    d1 = bars(con, "okx", "BTC-USDT", "1Dutc", 400)
-    h4 = bars(con, "okx", "BTC-USDT", "4H", 400)
-    h1 = bars(con, "okx", "BTC-USDT", "1H", 400)
+    d1 = bars(con, "1Dutc", 400)
+    h4 = bars(con, "4H", 400)
+    h1 = bars(con, "1H", 400)
     lines, missing = [], []
     stamp = max(last_ts(d1), last_ts(h4), last_ts(h1))
 

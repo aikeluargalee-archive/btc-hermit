@@ -52,6 +52,74 @@ def okx_klines(con, interval, limit=300):
         return CollectResult("okx-klines", False, note=f"{type(e).__name__}: {e}")
 
 
+def coinbase_klines(con, granularity, interval, limit=300):
+    """Coinbase candles: [time, LOW, HIGH, OPEN, CLOSE, volume] — note the non-standard order."""
+    from store import put_klines
+    try:
+        d = _get(f"https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity={granularity}")
+        rows = []
+        for r in d:
+            ts, lo, hi, op, cl, vol = int(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4]), float(r[5])
+            rows.append((ts, op, hi, lo, cl, vol))
+        rows.sort()
+        # Coinbase always includes the current, unfinished candle: drop it, or indicators include a forming bar
+        cutoff = int(time.time())
+        rows = [r for r in rows if r[0] + int(granularity) <= cutoff]
+        if not rows:
+            return CollectResult(f"coinbase-{interval}", False, note="only an unfinished candle returned")
+        put_klines(con, "coinbase", "BTC-USD", interval, rows[-limit:])
+        return CollectResult(f"coinbase-{interval}", True, rows[-1][0], len(rows[-limit:]),
+                             extra={"last_close": rows[-1][4]})
+    except Exception as e:
+        return CollectResult(f"coinbase-{interval}", False, note=f"{type(e).__name__}: {e}")
+
+
+def kraken_ohlc(con, minutes, interval, limit=300):
+    """Kraken OHLC: [time, open, high, low, close, vwap, volume, count]."""
+    from store import put_klines
+    try:
+        d = _get(f"https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval={minutes}")
+        res = next(iter(d["result"].values()))
+        if not isinstance(res, list):
+            return CollectResult(f"kraken-{interval}", False, note="unexpected payload")
+        rows = [(int(r[0]), float(r[1]), float(r[2]), float(r[3]), float(r[4]), float(r[6])) for r in res]
+        rows.sort()
+        cutoff = int(time.time())
+        rows = [r for r in rows if r[0] + minutes * 60 <= cutoff]
+        if not rows:
+            return CollectResult(f"kraken-{interval}", False, note="only an unfinished candle returned")
+        put_klines(con, "kraken", "XBTUSD", interval, rows[-limit:])
+        return CollectResult(f"kraken-{interval}", True, rows[-1][0], len(rows[-limit:]),
+                             extra={"last_close": rows[-1][4]})
+    except Exception as e:
+        return CollectResult(f"kraken-{interval}", False, note=f"{type(e).__name__}: {e}")
+
+
+def klines_with_failover(con, interval, progress=None):
+    """Try each venue in order; the first that answers wins. A venue outage must not blank a section."""
+    plan = {
+        "1Dutc": [("okx", lambda: okx_klines(con, "1Dutc", 400)),
+                  ("coinbase", lambda: coinbase_klines(con, 86400, "1Dutc", 400))],
+        "4H": [("okx", lambda: okx_klines(con, "4H", 400)),
+               ("kraken", lambda: kraken_ohlc(con, 240, "4H", 400))],
+        "1H": [("okx", lambda: okx_klines(con, "1H", 400)),
+               ("coinbase", lambda: coinbase_klines(con, 3600, "1H", 400))],
+    }[interval]
+    blocked = {v.strip() for v in os.environ.get("HERMIT_FORCE_FAIL", "").split(",") if v.strip()}
+    tried = []
+    for venue, fn in plan:
+        if venue in blocked:
+            tried.append(f"{venue}: forced fail")
+            continue
+        r = fn()
+        if r.ok:
+            if progress and tried:
+                progress(f"  failover: {interval} served by {venue} ({'; '.join(tried)})")
+            return r
+        tried.append(f"{venue}: {r.note[:40]}")
+    return CollectResult(f"klines-{interval}", False, note="; ".join(tried))
+
+
 def coinbase_spot(con):
     from store import put_klines
     try:

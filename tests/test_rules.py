@@ -64,6 +64,17 @@ def test_no_judgement_words():
 
 
 
+def test_pack_deterministic():
+    """Same store, same extras -> byte-identical body. If this fails, the pack is not reproducible."""
+    import store as _store
+    import pack as _pack
+    con = _store.connect(str(ROOT / "hermit.db"))
+    md1, _ = _pack.build(con, {})
+    md2, _ = _pack.build(con, {})
+    con.close()
+    assert md1 == md2, "pack body differs between two identical builds"
+
+
 def test_no_future_stamps():
     """A stamp ahead of now means we recorded a settlement time instead of an observation."""
     import json
