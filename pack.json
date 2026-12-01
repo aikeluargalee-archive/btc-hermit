@@ -2,13 +2,13 @@
   "pack_version": "hermit v0.1",
   "as_of": "2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT",
   "as_of_ts": 1795996800,
-  "complete": false,
+  "complete": true,
   "sections": [
     {
       "id": "cycle",
       "title": "1 CYCLE · CoinMetrics · daily",
       "stamp": 1795996800,
-      "age_h": 36.0,
+      "age_h": 36.2,
       "status": "OK",
       "missing": []
     },
@@ -16,14 +16,14 @@
       "id": "structure",
       "title": "2 STRUCTURE · own klines · 1D/4H",
       "stamp": 1796122800,
-      "age_h": 1.0,
+      "age_h": 1.2,
       "status": "OK",
       "missing": []
     },
     {
       "id": "derivs",
       "title": "3 DERIVS · OKX + Deribit",
-      "stamp": 1796126454,
+      "stamp": 1796126990,
       "age_h": 0.0,
       "status": "OK",
       "missing": []
@@ -31,21 +31,15 @@
     {
       "id": "macro",
       "title": "4 MACRO · FRED · daily",
-      "stamp": 0,
-      "age_h": null,
-      "status": "UNSTAMPED",
-      "missing": [
-        "US 10Y yield %",
-        "US 10Y real yield %",
-        "Broad dollar index",
-        "VIX",
-        "S&P 500"
-      ]
+      "stamp": 1795996800,
+      "age_h": 36.2,
+      "status": "OK",
+      "missing": []
     },
     {
       "id": "flows",
       "title": "5 FLOWS · DefiLlama · daily",
-      "stamp": 1796126457,
+      "stamp": 1796126995,
       "age_h": 0.0,
       "status": "OK",
       "missing": [
@@ -56,18 +50,17 @@
     }
   ],
   "flags": [
-    "- macro: no data — see section",
     "- Any derived value says so in its own line; no derived value is presented as a measured series",
     "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
   ],
   "store": {
-    "klines": 1222,
-    "funding": 1,
-    "open_interest": 12,
-    "macro": 0,
-    "stablecoin": 12,
+    "klines": 1226,
+    "funding": 2,
+    "open_interest": 14,
+    "macro": 287,
+    "stablecoin": 14,
     "onchain": 2000
   },
-  "built": "2026-12-01 12:00:58 UTC / 2026-12-01 20:00:58 SGT",
+  "built": "2026-12-01 12:09:56 UTC / 2026-12-01 20:09:56 SGT",
   "prompt_version": "prompt v2.0"
 }

@@ -194,7 +194,7 @@ def section_derivs(con, extras):
 
 MACRO_LABELS = {
     "DGS10": "US 10Y yield %", "DFII10": "US 10Y real yield %",
-    "DTWEXBGS": "Broad dollar index", "VIXCLS": "VIX", "SP500": "S&P 500",
+    "DTWEXBGS": "Broad dollar index (DTWEXBGS — not DXY)", "VIXCLS": "VIX", "SP500": "S&P 500",
 }
 
 

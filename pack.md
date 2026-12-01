@@ -1,4 +1,4 @@
-prompt v2.0 · built 2026-12-01 12:00:58 UTC / 2026-12-01 20:00:58 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
+prompt v2.0 · built 2026-12-01 12:09:56 UTC / 2026-12-01 20:09:56 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
 
 # Analysis Instructions
 
@@ -24,13 +24,12 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 
 ---
 
-# PACK · as of 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT (oldest input) · hermit v0.1 · PARTIAL
+# PACK · as of 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT (oldest input) · hermit v0.1 · COMPLETE
 
 ## SOURCES
-- cycle 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · structure 2026-12-01 11:00:00 UTC / 2026-12-01 19:00:00 SGT OK · derivs 2026-12-01 12:00:54 UTC / 2026-12-01 20:00:54 SGT OK · macro unstamped · flows 2026-12-01 12:00:57 UTC / 2026-12-01 20:00:57 SGT OK
+- cycle 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · structure 2026-12-01 11:00:00 UTC / 2026-12-01 19:00:00 SGT OK · derivs 2026-12-01 12:09:50 UTC / 2026-12-01 20:09:50 SGT OK · macro 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · flows 2026-12-01 12:09:55 UTC / 2026-12-01 20:09:55 SGT OK
 
 ## FLAGS
-- macro: no data — see section
 - Any derived value says so in its own line; no derived value is presented as a measured series
 - Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros
 
@@ -56,24 +55,28 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - Convention: indicators use CLOSED UTC bars only; the forming day is excluded, so they will differ from feeds that include an unfinished bar
 
 ## 3 DERIVS · OKX + Deribit
-- OKX funding (8h): +0.0069% · annualised +7.5%
-- Funding percentile: INSUFFICIENT HISTORY — 1 samples in store, need 90
-- OKX open interest: 34,722 BTC ($2.13B)
-- Deribit ATM IV (11DEC26): 49.1% · wing IV spread (0.75x put − 1.25x call, not delta-based): +36.4 vol pts
-- Deribit option OI: 362,451 contracts across all strikes
-- Perp basis vs spot: -0.037% (perp $61,215.90)
+- OKX funding (8h): +0.0074% · annualised +8.1%
+- Funding percentile: INSUFFICIENT HISTORY — 2 samples in store, need 90
+- OKX open interest: 34,719 BTC ($2.13B)
+- Deribit ATM IV (11DEC26): 49.1% · wing IV spread (0.75x put − 1.25x call, not delta-based): +36.8 vol pts
+- Deribit option OI: 362,460 contracts across all strikes
+- Perp basis vs spot: -0.037% (perp $61,260.60)
 
 ## 4 MACRO · FRED · daily
-- UNAVAILABLE — no FRED_API_KEY set — macro unavailable by design
-- No macro proxy is substituted. Without FRED the pack cannot speak to rates or the dollar.
+- US 10Y yield %: 4.94 · 5d -1.98%
+- US 10Y real yield %: 2.79 · 5d -3.12%
+- Broad dollar index (DTWEXBGS — not DXY): 123.99 · 5d +0.37%
+- VIX: 23.81 · 5d -33.66%
+- S&P 500: 7,344.73 · 5d +6.29%
+- BTC–SPX correlation (59d, own series): +0.78
 
 ## 5 FLOWS · DefiLlama · daily
-- Stablecoin supply (pegged USD, DefiLlama): $280.98B · 7d +0.00% · 30d UNAVAILABLE — needs 31 daily rows, store has 12
+- Stablecoin supply (pegged USD, DefiLlama): $280.95B · 7d -0.01% · 30d UNAVAILABLE — needs 31 daily rows, store has 14
 - US spot ETF netflow: UNAVAILABLE — no free source (Farside blocks; providers paid). Not estimated from price.
 - Exchange netflow: UNAVAILABLE — paid source only
 - Liquidation heatmap: UNAVAILABLE — paid source only
 
 ## 6 COMPARABILITY
-- Spot across venues: AGREE — spread 0.00% · same session · coinbase $61,171.56 @ 2026-12-01 12:00:53 UTC / 2026-12-01 20:00:53 SGT · kraken $61,173.20 @ 2026-12-01 12:00:53 UTC / 2026-12-01 20:00:53 SGT
+- Spot across venues: AGREE — spread 0.00% · same session · coinbase $61,215.33 @ 2026-12-01 12:09:49 UTC / 2026-12-01 20:09:49 SGT · kraken $61,213.00 @ 2026-12-01 12:09:49 UTC / 2026-12-01 20:09:49 SGT
 - On-chain price vs venue spot: NOT COMPARABLE — CoinMetrics is a daily series lagging ~1 day; never read the difference as a premium.
 - Funding: single venue (OKX) and single definition (8h %) — nothing to compare, do not annualise across venues.
