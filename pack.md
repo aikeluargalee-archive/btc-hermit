@@ -1,4 +1,4 @@
-prompt v2.0 · built 2026-12-01 11:55:54 UTC / 2026-12-01 19:55:54 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
+prompt v2.0 · built 2026-12-01 11:59:34 UTC / 2026-12-01 19:59:34 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
 
 # Analysis Instructions
 
@@ -27,53 +27,53 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 # PACK · as of 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT (oldest input) · hermit v0.1 · PARTIAL
 
 ## SOURCES
-- cycle 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · structure 2026-12-01 10:00:00 UTC / 2026-12-01 18:00:00 SGT OK · derivs 2026-12-01 16:00:00 UTC / 2026-12-02 00:00:00 SGT OK · macro unstamped · flows 2026-12-01 11:55:53 UTC / 2026-12-01 19:55:53 SGT OK
+- cycle 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · structure 2026-12-01 10:00:00 UTC / 2026-12-01 18:00:00 SGT OK · derivs 2026-12-01 16:00:00 UTC / 2026-12-02 00:00:00 SGT OK · macro unstamped · flows 2026-12-01 11:59:33 UTC / 2026-12-01 19:59:33 SGT OK
 
 ## FLAGS
 - macro: no data — see section
-- Derived values are labelled MODELLED; no derived value is presented as a measured series
+- Any derived value says so in its own line; no derived value is presented as a measured series
 - Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros
 
 ## 1 CYCLE · CoinMetrics · daily
-[S] - Price (CoinMetrics 1D): $59,584.42 · 30d -23.0%
-[S] - MVRV: 1.126 · 30d -21.4%
-[M] - Realised price: $52,900.26 (MODELLED = price / MVRV; realised-cap series is not in the free tier)
-[C] - Price / realised: 1.13x
-[S] - Active addresses: 713,813 · 30d +21.2%
-[S] - Issuance to miners (USD): 24M · 30d -33.5%
-[S] - SOPR: UNAVAILABLE — the community tier rejects SOPR (measured 2026-12-01); not approximated from other series
-[S] - History in store: 400 daily rows (CoinMetrics lags ~1 day)
+- Price (CoinMetrics 1D): $59,584.42 · 30d -23.0%
+- MVRV: 1.126 · 30d -21.4%
+- Realised price: $52,900.26 (derived: price / MVRV — the realised-cap series itself is not in the free tier)
+- Price / realised: 1.13x
+- Active addresses: 713,813 · 30d +21.2%
+- Issuance to miners (USD): 24M · 30d -33.5%
+- SOPR: UNAVAILABLE — the community tier rejects SOPR (measured 2026-12-01); not approximated from other series
+- History in store: 400 daily rows (CoinMetrics lags ~1 day)
 
 ## 2 STRUCTURE · own klines · 1D/4H
-[C] - Last 1D close: $59,616.00 · bar 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT
-[C] - SMA50 / SMA200 / EMA21 (1D): $72,934.11 / $71,561.42 / $63,856.14
-[C] - Distance to SMA200: -16.69%
-[C] - ATR14 (1D): $3,094.09 · ADX14 (1D): 61.1 · RSI14 (1D): 29.4
-[C] - Realised vol 30d (1D closes): 45.9%
-[C] - 4H close $60,697.20 · ATR14 $1,122.18 · ADX14 19.0 · RSI14 58.6
-[C] - 4H range (20 bars): $57,873.00 – $60,999.20 · position 90%
-[C] - 1H close: $61,301.40 (last bar 2026-12-01 10:00:00 UTC / 2026-12-01 18:00:00 SGT)
-[C] - Convention: indicators use CLOSED UTC bars only; the forming day is excluded, so they will differ from feeds that include an unfinished bar
+- Last 1D close: $59,616.00 · bar 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT
+- SMA50 / SMA200 / EMA21 (1D): $72,934.11 / $71,561.42 / $63,856.14
+- Distance to SMA200: -16.69%
+- ATR14 (1D): $3,094.09 · ADX14 (1D): 61.1 · RSI14 (1D): 29.4
+- Realised vol 30d (1D closes): 45.9%
+- 4H close $60,697.20 · ATR14 $1,122.18 · ADX14 19.0 · RSI14 58.6
+- 4H range (20 bars): $57,873.00 – $60,999.20 · position 90%
+- 1H close: $61,301.40 (last bar 2026-12-01 10:00:00 UTC / 2026-12-01 18:00:00 SGT)
+- Convention: indicators use CLOSED UTC bars only; the forming day is excluded, so they will differ from feeds that include an unfinished bar
 
 ## 3 DERIVS · OKX + Deribit
-[S] - OKX funding (8h): +0.0067% · annualised +7.3%
-[S] - Funding percentile: INSUFFICIENT HISTORY — 1 samples in store, need 90
-[S] - OKX open interest: 34,677 BTC ($2.12B)
-[S] - Deribit ATM IV (11DEC26): 49.0% · wing IV spread (0.75x put − 1.25x call, not delta-based): +36.3 vol pts
-[S] - Deribit option OI: 362,451 contracts across all strikes
-[C] - Perp basis vs spot: -0.029% (perp $61,238.30)
+- OKX funding (8h): +0.0067% · annualised +7.3%
+- Funding percentile: INSUFFICIENT HISTORY — 1 samples in store, need 90
+- OKX open interest: 34,727 BTC ($2.13B)
+- Deribit ATM IV (11DEC26): 49.1% · wing IV spread (0.75x put − 1.25x call, not delta-based): +36.4 vol pts
+- Deribit option OI: 362,451 contracts across all strikes
+- Perp basis vs spot: -0.046% (perp $61,211.30)
 
 ## 4 MACRO · FRED · daily
-[S] - UNAVAILABLE — no FRED_API_KEY set — macro unavailable by design
-[S] - No macro proxy is substituted. Without FRED the pack cannot speak to rates or the dollar.
+- UNAVAILABLE — no FRED_API_KEY set — macro unavailable by design
+- No macro proxy is substituted. Without FRED the pack cannot speak to rates or the dollar.
 
 ## 5 FLOWS · DefiLlama · daily
-[S] - Stablecoin supply (pegged USD, DefiLlama): $280.98B · 7d UNAVAILABLE — needs 8 daily rows, store has 6 · 30d UNAVAILABLE — needs 31 daily rows, store has 6
-[S] - US spot ETF netflow: UNAVAILABLE — no free source (Farside blocks; providers paid). Not estimated from price.
-[S] - Exchange netflow: UNAVAILABLE — paid source only
-[S] - Liquidation heatmap: UNAVAILABLE — paid source only
+- Stablecoin supply (pegged USD, DefiLlama): $280.98B · 7d +0.00% · 30d UNAVAILABLE — needs 31 daily rows, store has 8
+- US spot ETF netflow: UNAVAILABLE — no free source (Farside blocks; providers paid). Not estimated from price.
+- Exchange netflow: UNAVAILABLE — paid source only
+- Liquidation heatmap: UNAVAILABLE — paid source only
 
 ## 6 COMPARABILITY
-[C] - Spot across venues: AGREE — spread 0.00% · same session · coinbase $61,187.01 @ 2026-12-01 11:55:50 UTC / 2026-12-01 19:55:50 SGT · kraken $61,187.80 @ 2026-12-01 11:55:50 UTC / 2026-12-01 19:55:50 SGT
-[C] - On-chain price vs venue spot: NOT COMPARABLE — CoinMetrics is a daily series lagging ~1 day; never read the difference as a premium.
-[C] - Funding: single venue (OKX) and single definition (8h %) — nothing to compare, do not annualise across venues.
+- Spot across venues: AGREE — spread 0.00% · same session · coinbase $61,170.33 @ 2026-12-01 11:59:30 UTC / 2026-12-01 19:59:30 SGT · kraken $61,168.90 @ 2026-12-01 11:59:30 UTC / 2026-12-01 19:59:30 SGT
+- On-chain price vs venue spot: NOT COMPARABLE — CoinMetrics is a daily series lagging ~1 day; never read the difference as a premium.
+- Funding: single venue (OKX) and single definition (8h %) — nothing to compare, do not annualise across venues.

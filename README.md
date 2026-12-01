@@ -27,16 +27,6 @@ python probe.py          # what can this host reach?
 
 No dependencies outside the standard library. Python 3.11+.
 
-## Provenance tags
-
-Every line in the pack carries one:
-
-- `[S]` **supplied** by a venue or provider (CoinMetrics MVRV, FRED yields, OKX funding)
-- `[C]` **computed** here from supplied series (SMA/EMA/ATR/ADX/RSI, percentiles, basis, correlation)
-- `[M]` **modelled** — arithmetic on supplied values where the source series is unavailable (realised price)
-
-A reviewer can audit what is ours and what is borrowed without reading the code.
-
 ## What it will not do
 
 - No opinions, probabilities or verdicts. The AI you paste into decides.

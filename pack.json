@@ -8,7 +8,7 @@
       "id": "cycle",
       "title": "1 CYCLE · CoinMetrics · daily",
       "stamp": 1795996800,
-      "age_h": 35.9,
+      "age_h": 36.0,
       "status": "OK",
       "missing": []
     },
@@ -16,7 +16,7 @@
       "id": "structure",
       "title": "2 STRUCTURE · own klines · 1D/4H",
       "stamp": 1796119200,
-      "age_h": 1.9,
+      "age_h": 2.0,
       "status": "OK",
       "missing": []
     },
@@ -24,7 +24,7 @@
       "id": "derivs",
       "title": "3 DERIVS · OKX + Deribit",
       "stamp": 1796140800,
-      "age_h": -4.1,
+      "age_h": -4.0,
       "status": "OK",
       "missing": []
     },
@@ -45,7 +45,7 @@
     {
       "id": "flows",
       "title": "5 FLOWS · DefiLlama · daily",
-      "stamp": 1796126153,
+      "stamp": 1796126373,
       "age_h": 0.0,
       "status": "OK",
       "missing": [
@@ -57,17 +57,17 @@
   ],
   "flags": [
     "- macro: no data — see section",
-    "- Derived values are labelled MODELLED; no derived value is presented as a measured series",
+    "- Any derived value says so in its own line; no derived value is presented as a measured series",
     "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
   ],
   "store": {
-    "klines": 1208,
+    "klines": 1212,
     "funding": 1,
-    "open_interest": 6,
+    "open_interest": 8,
     "macro": 0,
-    "stablecoin": 6,
+    "stablecoin": 8,
     "onchain": 2000
   },
-  "built": "2026-12-01 11:55:54 UTC / 2026-12-01 19:55:54 SGT",
+  "built": "2026-12-01 11:59:34 UTC / 2026-12-01 19:59:34 SGT",
   "prompt_version": "prompt v2.0"
 }

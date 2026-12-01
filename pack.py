@@ -82,10 +82,10 @@ def section_cycle(con):
             lines.append(f"- MVRV: {f(mvrv[-1][1], 3)} · 30d {chg(mvrv)}")
             # realised price is arithmetic, not a supplied series: realised = price / MVRV
             realised = px[-1][1] / mvrv[-1][1] if mvrv[-1][1] else None
-            lines.append(f"[M] - Realised price: ${f(realised)} (MODELLED = price / MVRV; "
-                         f"realised-cap series is not in the free tier)")
+            lines.append(f"- Realised price: ${f(realised)} (derived: price / MVRV — the realised-cap "
+                         f"series itself is not in the free tier)")
             ratio = px[-1][1] / realised if realised else None
-            lines.append(f"[C] - Price / realised: {f(ratio, 2)}x")
+            lines.append(f"- Price / realised: {f(ratio, 2)}x")
         else:
             missing.append("MVRV")
             lines.append("- MVRV: UNAVAILABLE — no rows in store")
@@ -155,7 +155,7 @@ def section_derivs(con, extras):
         lines.append(f"- OKX funding (8h): {fr[-1][1]:+.4f}% · annualised {ann:+.1f}%")
         if len(fr) >= 90:
             p = compute.percentile_of(fr, fr[-1][1])
-            lines.append(f"[C] - Funding 90-sample percentile: p{p:.0f} (n={len(fr)})")
+            lines.append(f"- Funding 90-sample percentile: p{p:.0f} (n={len(fr)})")
         else:
             lines.append(f"- Funding percentile: INSUFFICIENT HISTORY — {len(fr)} samples in store, need 90")
     else:
@@ -186,7 +186,7 @@ def section_derivs(con, extras):
 
     o = extras.get("okx-derivs") or {}
     if o.get("ok"):
-        lines.append(f"[C] - Perp basis vs spot: {o['extra']['basis_pct']:+.3f}% "
+        lines.append(f"- Perp basis vs spot: {o['extra']['basis_pct']:+.3f}% "
                      f"(perp ${f(o['extra']['perp'])})")
     return {"id": "derivs", "title": "3 DERIVS · OKX + Deribit", "lines": lines,
             "stamp": stamp, "missing": missing}
@@ -227,7 +227,7 @@ def section_macro(con, extras):
         n = min(len(spx), len(px), 60)
         corr = compute.correlation([v for _, v in px[-n:]], [v for _, v in spx[-n:]])
         if corr is not None:
-            lines.append(f"[C] - BTC–SPX correlation ({n}d, own series): {corr:+.2f}")
+            lines.append(f"- BTC–SPX correlation ({n}d, own series): {corr:+.2f}")
     return {"id": "macro", "title": "4 MACRO · FRED · daily", "lines": lines,
             "stamp": stamp, "missing": missing}
 
@@ -297,7 +297,7 @@ def flags(secs):
         tol = TOLERANCE_H.get(s["id"], 6.0)
         if age > tol:
             out.append(f"- {s['id']}: STALE — {age:.1f}h old (tolerance {tol:.0f}h)")
-    out.append("- Derived values are labelled MODELLED; no derived value is presented as a measured series")
+    out.append("- Any derived value says so in its own line; no derived value is presented as a measured series")
     out.append("- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; "
                "they are gaps, not zeros")
     return out
@@ -326,13 +326,10 @@ def build(con, extras, progress=None):
     head += ["## SOURCES", "- " + " · ".join(src), ""]
     head += ["## FLAGS"] + flags(secs) + [""]
 
-    DEFAULT_TAG = {"cycle": "S", "structure": "C", "derivs": "S", "macro": "S", "flows": "S"}
     body = []
     for s in secs:
-        tagged = [ln if ln.startswith("[") else f"[{DEFAULT_TAG.get(s['id'], 'S')}] {ln}" for ln in s["lines"]]
-        body += [f"## {s['title']}"] + tagged + [""]
-    body += ["## 6 COMPARABILITY"] + [l if l.startswith("[") else f"[C] {l}"
-                                        for l in comparability(con, extras)] + [""]
+        body += [f"## {s['title']}"] + s["lines"] + [""]
+    body += ["## 6 COMPARABILITY"] + comparability(con, extras) + [""]
 
     md = "\n".join(head + body)
     meta = {"pack_version": PACK_VERSION, "as_of": dual(ts=oldest), "as_of_ts": oldest,

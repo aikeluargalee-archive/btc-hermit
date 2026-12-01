@@ -63,23 +63,6 @@ def test_no_judgement_words():
     assert not hits, f"judgement words in the data section: {hits[:3]}"
 
 
-def test_provenance_tags_present():
-    pack = ROOT / "pack.md"
-    if not pack.exists():
-        return
-    body = pack.read_text(encoding="utf-8").split("---\n\n", 1)[-1]
-    in_section, bullets = False, []
-    for ln in body.splitlines():
-        if re.match(r"^## \d ", ln):
-            in_section = True
-            continue
-        if ln.startswith("## "):
-            in_section = False
-        if in_section and ln.startswith("- "):
-            bullets.append(ln)
-    untagged = [ln for ln in bullets if not ln.startswith("[")]
-    assert not untagged, f"lines without a provenance tag: {untagged[:3]}"
-
 
 if __name__ == "__main__":
     failures = 0
