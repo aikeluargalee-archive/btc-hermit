@@ -1,4 +1,4 @@
-prompt v2.0 · built 2026-12-01 11:59:34 UTC / 2026-12-01 19:59:34 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
+prompt v2.0 · built 2026-12-01 11:59:47 UTC / 2026-12-01 19:59:47 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
 
 # Analysis Instructions
 
@@ -27,7 +27,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 # PACK · as of 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT (oldest input) · hermit v0.1 · PARTIAL
 
 ## SOURCES
-- cycle 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · structure 2026-12-01 10:00:00 UTC / 2026-12-01 18:00:00 SGT OK · derivs 2026-12-01 16:00:00 UTC / 2026-12-02 00:00:00 SGT OK · macro unstamped · flows 2026-12-01 11:59:33 UTC / 2026-12-01 19:59:33 SGT OK
+- cycle 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · structure 2026-12-01 10:00:00 UTC / 2026-12-01 18:00:00 SGT OK · derivs 2026-12-01 16:00:00 UTC / 2026-12-02 00:00:00 SGT OK · macro unstamped · flows 2026-12-01 11:59:46 UTC / 2026-12-01 19:59:46 SGT OK
 
 ## FLAGS
 - macro: no data — see section
@@ -61,19 +61,19 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - OKX open interest: 34,727 BTC ($2.13B)
 - Deribit ATM IV (11DEC26): 49.1% · wing IV spread (0.75x put − 1.25x call, not delta-based): +36.4 vol pts
 - Deribit option OI: 362,451 contracts across all strikes
-- Perp basis vs spot: -0.046% (perp $61,211.30)
+- Perp basis vs spot: -0.041% (perp $61,207.60)
 
 ## 4 MACRO · FRED · daily
 - UNAVAILABLE — no FRED_API_KEY set — macro unavailable by design
 - No macro proxy is substituted. Without FRED the pack cannot speak to rates or the dollar.
 
 ## 5 FLOWS · DefiLlama · daily
-- Stablecoin supply (pegged USD, DefiLlama): $280.98B · 7d +0.00% · 30d UNAVAILABLE — needs 31 daily rows, store has 8
+- Stablecoin supply (pegged USD, DefiLlama): $280.98B · 7d +0.00% · 30d UNAVAILABLE — needs 31 daily rows, store has 9
 - US spot ETF netflow: UNAVAILABLE — no free source (Farside blocks; providers paid). Not estimated from price.
 - Exchange netflow: UNAVAILABLE — paid source only
 - Liquidation heatmap: UNAVAILABLE — paid source only
 
 ## 6 COMPARABILITY
-- Spot across venues: AGREE — spread 0.00% · same session · coinbase $61,170.33 @ 2026-12-01 11:59:30 UTC / 2026-12-01 19:59:30 SGT · kraken $61,168.90 @ 2026-12-01 11:59:30 UTC / 2026-12-01 19:59:30 SGT
+- Spot across venues: AGREE — spread 0.00% · same session · coinbase $61,166.23 @ 2026-12-01 11:59:42 UTC / 2026-12-01 19:59:42 SGT · kraken $61,168.60 @ 2026-12-01 11:59:42 UTC / 2026-12-01 19:59:42 SGT
 - On-chain price vs venue spot: NOT COMPARABLE — CoinMetrics is a daily series lagging ~1 day; never read the difference as a premium.
 - Funding: single venue (OKX) and single definition (8h %) — nothing to compare, do not annualise across venues.
