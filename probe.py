@@ -30,7 +30,7 @@ CANDIDATES = [
     ("deribit", "book-summary", "https://www.deribit.com/api/v2/public/get_book_summary_by_currency?currency=BTC&kind=option"),
     ("defillama", "stablecoins", "https://stablecoins.llama.fi/stablecoins?includePrices=true"),
     ("coinmetrics", "community", "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics"
-                                 "?assets=btc&metrics=CapMVRVCur,CapRealUSD,SOPR&frequency=1d&page_size=3"),
+                                 "?assets=btc&metrics=CapMVRVCur,PriceUSD,AdrActCnt&frequency=1d&page_size=3"),
     ("fred", "no-key", "https://api.stlouisfed.org/fred/series/observations?series_id=DGS10&file_type=json"),
     ("binance", "klines", "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=2"),
     ("binance-us", "klines", "https://api.binance.us/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=2"),
