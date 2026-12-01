@@ -64,6 +64,19 @@ def test_no_judgement_words():
 
 
 
+def test_no_future_stamps():
+    """A stamp ahead of now means we recorded a settlement time instead of an observation."""
+    import json
+    import time as _t
+    p = ROOT / "pack.json"
+    if not p.exists():
+        return
+    meta = json.loads(p.read_text())
+    now = _t.time() + 300
+    bad = [(s["id"], s["stamp"]) for s in meta["sections"] if s.get("stamp") and s["stamp"] > now]
+    assert not bad, f"stamps in the future: {bad}"
+
+
 if __name__ == "__main__":
     failures = 0
     for name, fn in sorted(globals().items()):

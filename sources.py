@@ -83,8 +83,15 @@ def okx_funding_oi(con):
     from store import put_funding, put_oi
     try:
         f = _get("https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP")
-        fr = float(f["data"][0]["fundingRate"]) * 100.0
-        fts = _ms(f["data"][0]["fundingTime"])
+        row = f["data"][0]
+        fr = float(row["fundingRate"]) * 100.0
+        # fundingTime is when the NEXT payment settles, i.e. in the future. Stamping with it produced a
+        # negative age in the pack. Prefer the observation ts; otherwise the settled period started 8h before.
+        if row.get("ts"):
+            fts = _ms(row["ts"])
+        else:
+            fts = _ms(row["fundingTime"]) - 8 * 3600
+        fts = min(fts, int(time.time()))   # an observation can never be in the future
         put_funding(con, "okx", "BTC-USDT-SWAP", fts, fr)
 
         o = _get("https://www.okx.com/api/v5/public/open-interest?instId=BTC-USDT-SWAP")
