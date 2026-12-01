@@ -1,0 +1,46 @@
+name: build pack
+
+on:
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hermit-pack
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Probe this host (recorded, not asserted)
+        run: python probe.py | tee probe-latest.txt
+
+      - name: Collect, compute, compose
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python run.py --once
+
+      - name: Rules
+        run: python tests/test_rules.py
+
+      - name: Commit pack, store and probe
+        run: |
+          git config user.name  "hermit-bot"
+          git config user.email "hermit@users.noreply.github.com"
+          git add pack.md pack.json hermit.db probe-latest.txt
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "pack $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

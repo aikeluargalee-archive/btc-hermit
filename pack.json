@@ -1,0 +1,73 @@
+{
+  "pack_version": "hermit v0.1",
+  "as_of": "2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT",
+  "as_of_ts": 1795996800,
+  "complete": false,
+  "sections": [
+    {
+      "id": "cycle",
+      "title": "1 CYCLE · CoinMetrics · daily",
+      "stamp": 1795996800,
+      "age_h": 35.9,
+      "status": "OK",
+      "missing": []
+    },
+    {
+      "id": "structure",
+      "title": "2 STRUCTURE · own klines · 1D/4H",
+      "stamp": 1796119200,
+      "age_h": 1.9,
+      "status": "OK",
+      "missing": []
+    },
+    {
+      "id": "derivs",
+      "title": "3 DERIVS · OKX + Deribit",
+      "stamp": 1796140800,
+      "age_h": -4.1,
+      "status": "OK",
+      "missing": []
+    },
+    {
+      "id": "macro",
+      "title": "4 MACRO · FRED · daily",
+      "stamp": 0,
+      "age_h": null,
+      "status": "UNSTAMPED",
+      "missing": [
+        "US 10Y yield %",
+        "US 10Y real yield %",
+        "Broad dollar index",
+        "VIX",
+        "S&P 500"
+      ]
+    },
+    {
+      "id": "flows",
+      "title": "5 FLOWS · DefiLlama · daily",
+      "stamp": 1796126153,
+      "age_h": 0.0,
+      "status": "OK",
+      "missing": [
+        "ETF netflow",
+        "exchange netflow",
+        "liquidation map"
+      ]
+    }
+  ],
+  "flags": [
+    "- macro: no data — see section",
+    "- Derived values are labelled MODELLED; no derived value is presented as a measured series",
+    "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
+  ],
+  "store": {
+    "klines": 1208,
+    "funding": 1,
+    "open_interest": 6,
+    "macro": 0,
+    "stablecoin": 6,
+    "onchain": 2000
+  },
+  "built": "2026-12-01 11:55:54 UTC / 2026-12-01 19:55:54 SGT",
+  "prompt_version": "prompt v2.0"
+}
