@@ -3,7 +3,7 @@
 A self-reliant BTC data engine. It collects its own data, keeps its own history, computes its own metrics, and
 publishes one pack. It depends on no other aikeluargalee-tech repository, and on no page we own.
 
-**Status: v0.1 built and live** — `https://aikeluargalee-tech.github.io/btc-hermit/` · repo `btc-hermit` · this document
+**Status: v0.2 built and live** — `https://aikeluargalee-tech.github.io/btc-hermit/` · repo `btc-hermit` · this document
 now describes what exists, with the measured facts that shaped it. Sections marked **not built** are deferred, not
 forgotten.
 
@@ -82,7 +82,10 @@ settlement and produced a negative age).
 
 ## 6 · What is computed here
 
-- **Indicators** from own bars: SMA50, SMA200, EMA21, ATR14, ADX14 (Wilder), RSI14, realised vol 30d, 20-bar range.
+- **Indicators** from own bars: SMA50, SMA200, EMA21, ATR14 (Wilder), ADX14 (Wilder), RSI14 (Wilder), realised vol 30d, 20-bar range.
+  - **v0.2 note (2026-12-01):** `ATR14`, `ADX14`, and `RSI14` moved from SMA-variants (`v0.1`) to true Wilder (RMA)
+    smoothing across the series (`ADX_0 = mean(DX_1..DX_n)`, `ADX_t = (ADX_{t-1} * (n - 1) + DX_t) / n`). Old `v0.1`
+    packs are **not comparable** with `v0.2+` packs on ADX14, RSI14, or ATR14.
 - **Derivatives context**: funding annualised and its percentile once 90 samples exist, OI 24h change, perp basis.
 - **Macro**: 5-day changes; BTC–SPX correlation computed from own price and SPX series; broad dollar labelled
   `DTWEXBGS — not DXY` because the two indices differ by ~20 points and would otherwise read as a false conflict.
@@ -109,9 +112,12 @@ Prompt first, then five data sections, then comparability, one as-of stamp set t
 Prompt is **v2.0**: new engine, new provenance, so verdicts are not comparable with MONOCLE v1.x.
 
 Comparability rules: spot across venues only when sampled within 30 minutes (`AGREE`/`CONFLICT`); on-chain daily price
-never compared against intraday spot; funding never compared across venues. Badge reads `COMPLETE` only when every
-section is inside its freshness tolerance — a stale feed under a `COMPLETE` badge is the quiet lie this project exists
-to prevent.
+never compared against intraday spot; funding never compared across venues. Per-section statuses are `OK`, `CARRIED`
+(collector failed this run while stored rows remain inside freshness tolerance), `STALE`, or `MISSING`, alongside
+`fetched_this_run` and `fetched_at` in `pack.json`. Badge reads `COMPLETE` only when **every** section is `OK` (never
+`CARRIED`, `STALE`, or `MISSING`); otherwise it reads `PARTIAL` and `FLAGS` names every carried or stale section with
+its collector error note verbatim — a stale or unfetched feed under a `COMPLETE` badge is the quiet lie this project
+exists to prevent.
 
 ## 8 · Operations
 

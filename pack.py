@@ -10,9 +10,17 @@ from datetime import datetime, timedelta, timezone
 import compute
 import store
 
-PACK_VERSION = "hermit v0.1"
+PACK_VERSION = "hermit v0.2"
 
 TOLERANCE_H = {"cycle": 60.0, "structure": 3.0, "derivs": 2.0, "macro": 96.0, "flows": 48.0}
+
+SECTION_COLLECTORS = {
+    "cycle": ("coinmetrics",),
+    "structure": ("1D", "4H", "1H"),
+    "derivs": ("okx-derivs", "deribit-options"),
+    "macro": ("fred",),
+    "flows": ("defillama",),
+}
 
 
 # ---------------------------------------------------------------- helpers
@@ -69,10 +77,40 @@ def last_ts(rows):
     return rows[-1][0] if rows else 0
 
 
-def status_text(age_h, tol):
+def status_text(age_h, tol, carried=False):
     if age_h is None:
-        return "UNSTAMPED"
-    return "OK" if age_h <= tol else "STALE"
+        return "MISSING"
+    if age_h > tol:
+        return "STALE"
+    return "CARRIED" if carried else "OK"
+
+
+def section_state(sec, extras, now_ts):
+    """Compute per-section freshness, collector fetch status, and final status."""
+    sid = sec["id"]
+    tol = TOLERANCE_H.get(sid, 6.0)
+    stamp = sec.get("stamp") or 0
+    collectors = SECTION_COLLECTORS.get(sid, ())
+    attempted = [k for k in collectors if k in extras]
+    failed = [
+        (k, ((extras[k] or {}).get("note") or "collector failed").strip())
+        for k in attempted
+        if not (extras[k] or {}).get("ok")
+    ]
+    fetched_this_run = bool(attempted) and not failed
+    fetched_at = int(now_ts) if fetched_this_run else None
+    raw_age_h = (now_ts - stamp) / 3600 if stamp else None
+    age_h = round(raw_age_h, 1) if raw_age_h is not None else None
+    status = status_text(raw_age_h, tol, carried=bool(failed))
+    return {
+        "status": status,
+        "tol": tol,
+        "raw_age_h": raw_age_h,
+        "age_h": age_h,
+        "fetched_this_run": fetched_this_run,
+        "fetched_at": fetched_at,
+        "failed": failed,
+    }
 
 
 # ---------------------------------------------------------------- sections
@@ -296,16 +334,25 @@ def comparability(con, extras):
     return out
 
 
-def flags(secs):
+def flags(secs, states=None):
     out = []
-    for s in secs:
-        if not s.get("stamp"):
-            out.append(f"- {s['id']}: no data — see section")
-            continue
-        age = (time.time() - s["stamp"]) / 3600
-        tol = TOLERANCE_H.get(s["id"], 6.0)
-        if age > tol:
-            out.append(f"- {s['id']}: STALE — {age:.1f}h old (tolerance {tol:.0f}h)")
+    if states is None:
+        now_ts = time.time()
+        states = [section_state(s, {}, now_ts) for s in secs]
+    for s, st in zip(secs, states):
+        failed_str = "; ".join(f"{k}: {note}" for k, note in st["failed"])
+        if st["status"] == "MISSING":
+            out.append(f"- {s['id']}: MISSING — no data (see section)")
+        elif st["status"] == "STALE":
+            line = f"- {s['id']}: STALE — {st['raw_age_h']:.1f}h old (tolerance {st['tol']:.0f}h)"
+            if failed_str:
+                line += f"; collector failed this run ({failed_str})"
+            out.append(line)
+        elif st["status"] == "CARRIED":
+            out.append(
+                f"- {s['id']}: CARRIED — collector failed this run ({failed_str}); "
+                f"serving stored rows ({st['raw_age_h']:.1f}h old, tolerance {st['tol']:.0f}h)"
+            )
     out.append("- Any derived value says so in its own line; no derived value is presented as a measured series")
     out.append("- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; "
                "they are gaps, not zeros")
@@ -313,27 +360,29 @@ def flags(secs):
 
 
 def build(con, extras, progress=None):
+    extras = extras or {}
+    now_ts = time.time()
     secs = [section_cycle(con), section_structure(con), section_derivs(con, extras),
             section_macro(con, extras), section_flows(con, extras)]
     if progress:
         progress(f"sections built: {len(secs)}")
 
+    states = [section_state(s, extras, now_ts) for s in secs]
     stamps = [s["stamp"] for s in secs if s["stamp"]]
-    oldest = min(stamps) if stamps else int(time.time())
-    complete = all(s.get("stamp") for s in secs) and not any(
-        st.startswith("STALE") for st in flags(secs))
+    oldest = min(stamps) if stamps else int(now_ts)
+    complete = all(st["status"] == "OK" for st in states)
+    flag_lines = flags(secs, states)
 
     head = [f"# PACK · as of {dual(ts=oldest)} (oldest input) · {PACK_VERSION} · "
             f"{'COMPLETE' if complete else 'PARTIAL'}", ""]
     src = []
-    for s in secs:
+    for s, st in zip(secs, states):
         if not s.get("stamp"):
-            src.append(f"{s['id']} unstamped")
-            continue
-        age = (time.time() - s["stamp"]) / 3600
-        src.append(f"{s['id']} {dual(ts=s['stamp'])} {status_text(age, TOLERANCE_H.get(s['id'], 6.0))}")
+            src.append(f"{s['id']} unstamped {st['status']}")
+        else:
+            src.append(f"{s['id']} {dual(ts=s['stamp'])} {st['status']}")
     head += ["## SOURCES", "- " + " · ".join(src), ""]
-    head += ["## FLAGS"] + flags(secs) + [""]
+    head += ["## FLAGS"] + flag_lines + [""]
 
     body = []
     for s in secs:
@@ -344,9 +393,10 @@ def build(con, extras, progress=None):
     meta = {"pack_version": PACK_VERSION, "as_of": dual(ts=oldest), "as_of_ts": oldest,
             "complete": complete, "sections": [
                 {"id": s["id"], "title": s["title"], "stamp": s["stamp"],
-                 "age_h": round((time.time() - s["stamp"]) / 3600, 1) if s.get("stamp") else None,
-                 "status": status_text((time.time() - s["stamp"]) / 3600 if s.get("stamp") else None,
-                                       TOLERANCE_H.get(s["id"], 6.0)),
-                 "missing": s.get("missing", [])} for s in secs],
-            "flags": flags(secs), "store": store.counts(con)}
+                 "age_h": st["age_h"],
+                 "status": st["status"],
+                 "fetched_this_run": st["fetched_this_run"],
+                 "fetched_at": st["fetched_at"],
+                 "missing": s.get("missing", [])} for s, st in zip(secs, states)],
+            "flags": flag_lines, "store": store.counts(con)}
     return md, meta

@@ -21,19 +21,29 @@ def ema(vals, n):
     return e
 
 
+def _wilder_rma(vals, n):
+    """Wilder's smoothed moving average seeded with SMA of first n items."""
+    val = sum(vals[:n]) / n
+    for v in vals[n:]:
+        val = (val * (n - 1) + v) / n
+    return val
+
+
 def rsi(closes, n=14):
+    """Wilder's RSI. Returns None when there are fewer than n + 1 closes."""
     if len(closes) < n + 1:
         return None
     gains, losses = [], []
-    for a, b in zip(closes[-n - 1:], closes[-n:]):
+    for a, b in zip(closes, closes[1:]):
         d = b - a
         gains.append(max(d, 0.0))
         losses.append(max(-d, 0.0))
-    ag, al = sum(gains) / n, sum(losses) / n
+    ag = _wilder_rma(gains, n)
+    al = _wilder_rma(losses, n)
     if al == 0:
-        return 100.0
+        return 100.0 if ag > 0 else 50.0
     rs = ag / al
-    return 100 - 100 / (1 + rs)
+    return 100.0 - 100.0 / (1.0 + rs)
 
 
 def true_ranges(bars):
@@ -46,14 +56,15 @@ def true_ranges(bars):
 
 
 def atr(bars, n=14):
+    """Wilder's ATR. Returns None when there are fewer than n + 1 bars."""
     tr = true_ranges(bars)
     if len(tr) < n:
         return None
-    return sum(tr[-n:]) / n
+    return _wilder_rma(tr, n)
 
 
 def adx(bars, n=14):
-    """Wilder's ADX. Returns None when there are fewer than 2n bars."""
+    """Wilder's ADX. Returns None when there are fewer than 2n + 1 bars."""
     if len(bars) < 2 * n + 1:
         return None
     trs, pdm, ndm = [], [], []
@@ -77,14 +88,16 @@ def adx(bars, n=14):
     dxs = []
     for tr, p, nn in zip(tr_s, p_s, n_s):
         if tr == 0:
+            dxs.append(0.0)
             continue
         pdi, ndi = 100 * p / tr, 100 * nn / tr
         if pdi + ndi == 0:
+            dxs.append(0.0)
             continue
         dxs.append(100 * abs(pdi - ndi) / (pdi + ndi))
     if len(dxs) < n:
         return None
-    return sum(dxs[-n:]) / n
+    return _wilder_rma(dxs, n)
 
 
 def realized_vol(closes, n=30):
