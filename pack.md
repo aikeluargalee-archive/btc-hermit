@@ -1,4 +1,4 @@
-prompt v2.0 · built 2026-12-02 08:00:51 UTC / 2026-12-02 16:00:51 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
+prompt v2.0 · built 2026-12-02 10:00:30 UTC / 2026-12-02 18:00:30 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
 
 # Analysis Instructions
 
@@ -27,7 +27,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 # PACK · as of 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT (oldest input) · hermit v0.3 · COMPLETE
 
 ## SOURCES
-- cycle 2026-12-01 00:00:00 UTC / 2026-12-01 08:00:00 SGT OK · structure 2026-12-02 07:00:00 UTC / 2026-12-02 15:00:00 SGT OK · derivs 2026-12-02 08:00:25 UTC / 2026-12-02 16:00:25 SGT OK · macro 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · flows 2026-12-02 08:00:44 UTC / 2026-12-02 16:00:44 SGT OK
+- cycle 2026-12-01 00:00:00 UTC / 2026-12-01 08:00:00 SGT OK · structure 2026-12-02 09:00:00 UTC / 2026-12-02 17:00:00 SGT OK · derivs 2026-12-02 10:00:24 UTC / 2026-12-02 18:00:24 SGT OK · macro 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · flows 2026-12-02 10:00:29 UTC / 2026-12-02 18:00:29 SGT OK
 
 ## FLAGS
 - Any derived value says so in its own line; no derived value is presented as a measured series
@@ -52,16 +52,16 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - Realised vol 30d (1D closes): 45.5%
 - 4H close $60,189.70 · ATR14 $1,005.30 · ADX14 15.4 · RSI14 51.0
 - 4H range (20 bars): $57,873.00 – $61,500.00 · position 64%
-- 1H close: $60,189.70 (last bar 2026-12-02 07:00:00 UTC / 2026-12-02 15:00:00 SGT)
+- 1H close: $59,712.70 (last bar 2026-12-02 09:00:00 UTC / 2026-12-02 17:00:00 SGT)
 - Convention: indicators use CLOSED UTC bars only; the forming day is excluded, so they will differ from feeds that include an unfinished bar
 
 ## 3 DERIVS · OKX + Deribit
-- OKX funding (8h): +0.0048% · annualised +5.3%
-- Funding percentile: INSUFFICIENT HISTORY — 7 samples in store, need 90
-- OKX open interest: 33,369 BTC ($2.01B)
-- Deribit ATM IV (11DEC26): 46.4% · wing IV spread (0.75x put − 1.25x call, not delta-based): +30.1 vol pts
-- Deribit option OI: 371,155 contracts across all strikes
-- Perp basis vs spot: -0.046% (perp $60,229.90)
+- OKX funding (8h): +0.0065% · annualised +7.1%
+- Funding percentile: INSUFFICIENT HISTORY — 8 samples in store, need 90
+- OKX open interest: 33,514 BTC ($2.00B)
+- Deribit ATM IV (11DEC26): 47.2% · wing IV spread (0.75x put − 1.25x call, not delta-based): +26.9 vol pts
+- Deribit option OI: 371,677 contracts across all strikes
+- Perp basis vs spot: -0.030% (perp $59,683.10)
 
 ## 4 MACRO · FRED · daily
 - US 10Y yield %: 4.93 · 5d +0.20%
@@ -72,12 +72,12 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - BTC–SPX correlation (59d, own series): +0.75
 
 ## 5 FLOWS · DefiLlama · daily
-- Stablecoin supply (pegged USD, DefiLlama): $281.82B · 7d +0.31% · 30d UNAVAILABLE — needs 31 daily rows, store has 9
+- Stablecoin supply (pegged USD, DefiLlama): $281.42B · 7d +0.17% · 30d UNAVAILABLE — needs 31 daily rows, store has 10
 - US spot ETF netflow: UNAVAILABLE — no free source (Farside blocks; providers paid). Not estimated from price.
 - Exchange netflow: UNAVAILABLE — paid source only
 - Liquidation heatmap: UNAVAILABLE — paid source only
 
 ## 6 COMPARABILITY
-- Spot across venues: AGREE — spread 0.00% · same session · coinbase $60,176.47 @ 2026-12-02 08:00:24 UTC / 2026-12-02 16:00:24 SGT · kraken $60,175.00 @ 2026-12-02 08:00:25 UTC / 2026-12-02 16:00:25 SGT
+- Spot across venues: AGREE — spread 0.01% · same session · coinbase $59,626.87 @ 2026-12-02 10:00:23 UTC / 2026-12-02 18:00:23 SGT · kraken $59,635.70 @ 2026-12-02 10:00:23 UTC / 2026-12-02 18:00:23 SGT
 - On-chain price vs venue spot: NOT COMPARABLE — CoinMetrics is a daily series lagging ~1 day; never read the difference as a premium.
 - Funding: single venue (OKX) and single definition (8h %) — nothing to compare, do not annualise across venues.
