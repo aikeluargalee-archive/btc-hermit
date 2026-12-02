@@ -1,4 +1,4 @@
-prompt v2.0 · built 2026-12-02 10:00:30 UTC / 2026-12-02 18:00:30 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
+prompt v2.0 · built 2026-12-02 10:46:38 UTC / 2026-12-02 18:46:38 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
 
 # Analysis Instructions
 
@@ -27,7 +27,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 # PACK · as of 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT (oldest input) · hermit v0.3 · COMPLETE
 
 ## SOURCES
-- cycle 2026-12-01 00:00:00 UTC / 2026-12-01 08:00:00 SGT OK · structure 2026-12-02 09:00:00 UTC / 2026-12-02 17:00:00 SGT OK · derivs 2026-12-02 10:00:24 UTC / 2026-12-02 18:00:24 SGT OK · macro 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · flows 2026-12-02 10:00:29 UTC / 2026-12-02 18:00:29 SGT OK
+- cycle 2026-12-01 00:00:00 UTC / 2026-12-01 08:00:00 SGT OK · structure 2026-12-02 09:00:00 UTC / 2026-12-02 17:00:00 SGT OK · derivs 2026-12-02 10:46:36 UTC / 2026-12-02 18:46:36 SGT OK · macro 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · flows 2026-12-02 10:46:38 UTC / 2026-12-02 18:46:38 SGT OK
 
 ## FLAGS
 - Any derived value says so in its own line; no derived value is presented as a measured series
@@ -56,12 +56,12 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - Convention: indicators use CLOSED UTC bars only; the forming day is excluded, so they will differ from feeds that include an unfinished bar
 
 ## 3 DERIVS · OKX + Deribit
-- OKX funding (8h): +0.0065% · annualised +7.1%
-- Funding percentile: INSUFFICIENT HISTORY — 8 samples in store, need 90
-- OKX open interest: 33,514 BTC ($2.00B)
-- Deribit ATM IV (11DEC26): 47.2% · wing IV spread (0.75x put − 1.25x call, not delta-based): +26.9 vol pts
-- Deribit option OI: 371,677 contracts across all strikes
-- Perp basis vs spot: -0.030% (perp $59,683.10)
+- OKX funding (8h): +0.0077% · annualised +8.4%
+- Funding percentile: INSUFFICIENT HISTORY — 9 samples in store, need 90
+- OKX open interest: 33,693 BTC ($2.01B)
+- Deribit ATM IV (11DEC26): 47.5% · wing IV spread (0.75x put − 1.25x call, not delta-based): +26.9 vol pts
+- Deribit option OI: 371,773 contracts across all strikes
+- Perp basis vs spot: -0.042% (perp $59,598.40)
 
 ## 4 MACRO · FRED · daily
 - US 10Y yield %: 4.93 · 5d +0.20%
@@ -72,12 +72,12 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - BTC–SPX correlation (59d, own series): +0.75
 
 ## 5 FLOWS · DefiLlama · daily
-- Stablecoin supply (pegged USD, DefiLlama): $281.42B · 7d +0.17% · 30d UNAVAILABLE — needs 31 daily rows, store has 10
+- Stablecoin supply (pegged USD, DefiLlama): $281.44B · 7d +0.17% · 30d UNAVAILABLE — needs 31 daily rows, store has 11
 - US spot ETF netflow: UNAVAILABLE — no free source (Farside blocks; providers paid). Not estimated from price.
 - Exchange netflow: UNAVAILABLE — paid source only
 - Liquidation heatmap: UNAVAILABLE — paid source only
 
 ## 6 COMPARABILITY
-- Spot across venues: AGREE — spread 0.01% · same session · coinbase $59,626.87 @ 2026-12-02 10:00:23 UTC / 2026-12-02 18:00:23 SGT · kraken $59,635.70 @ 2026-12-02 10:00:23 UTC / 2026-12-02 18:00:23 SGT
+- Spot across venues: AGREE — spread 0.00% · same session · coinbase $59,548.68 @ 2026-12-02 10:46:35 UTC / 2026-12-02 18:46:35 SGT · kraken $59,548.30 @ 2026-12-02 10:46:35 UTC / 2026-12-02 18:46:35 SGT
 - On-chain price vs venue spot: NOT COMPARABLE — CoinMetrics is a daily series lagging ~1 day; never read the difference as a premium.
 - Funding: single venue (OKX) and single definition (8h %) — nothing to compare, do not annualise across venues.
