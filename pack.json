@@ -1,57 +1,57 @@
 {
   "pack_version": "hermit v0.3",
-  "as_of": "2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT",
-  "as_of_ts": 1795996800,
+  "as_of": "2026-12-01 00:00:00 UTC / 2026-12-01 08:00:00 SGT",
+  "as_of_ts": 1796083200,
   "complete": true,
   "sections": [
     {
       "id": "cycle",
       "title": "1 CYCLE · CoinMetrics · daily",
       "stamp": 1796083200,
-      "age_h": 37.0,
+      "age_h": 39.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796216443,
+      "fetched_at": 1796223632,
       "missing": []
     },
     {
       "id": "structure",
       "title": "2 STRUCTURE · own klines · 1D/4H",
-      "stamp": 1796212800,
+      "stamp": 1796220000,
       "age_h": 1.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796216443,
+      "fetched_at": 1796223632,
       "missing": []
     },
     {
       "id": "derivs",
       "title": "3 DERIVS · OKX + Deribit",
-      "stamp": 1796216423,
+      "stamp": 1796223621,
       "age_h": 0.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796216443,
+      "fetched_at": 1796223632,
       "missing": []
     },
     {
       "id": "macro",
       "title": "4 MACRO · FRED · daily",
-      "stamp": 1795996800,
-      "age_h": 61.0,
+      "stamp": 1796083200,
+      "age_h": 39.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796216443,
+      "fetched_at": 1796223632,
       "missing": []
     },
     {
       "id": "flows",
       "title": "5 FLOWS · DefiLlama · daily",
-      "stamp": 1796216443,
+      "stamp": 1796223632,
       "age_h": 0.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796216443,
+      "fetched_at": 1796223632,
       "missing": [
         "ETF netflow",
         "exchange netflow",
@@ -64,13 +64,13 @@
     "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
   ],
   "store": {
-    "klines": 2053,
-    "funding": 11,
-    "open_interest": 13,
-    "macro": 290,
-    "stablecoin": 13,
+    "klines": 2057,
+    "funding": 12,
+    "open_interest": 14,
+    "macro": 291,
+    "stablecoin": 14,
     "onchain": 2005
   },
-  "built": "2026-12-02 13:00:43 UTC / 2026-12-02 21:00:43 SGT",
+  "built": "2026-12-02 15:00:32 UTC / 2026-12-02 23:00:32 SGT",
   "prompt_version": "prompt v2.0"
 }
