@@ -3,7 +3,7 @@
 A self-reliant BTC data engine. It collects its own data, keeps its own history, computes its own metrics, and
 publishes one pack. It depends on no other aikeluargalee-tech repository, and on no page we own.
 
-**Status: v0.2 built and live** — `https://aikeluargalee-tech.github.io/btc-hermit/` · repo `btc-hermit` · this document
+**Status: v0.3 built and live** — `https://aikeluargalee-tech.github.io/btc-hermit/` · repo `btc-hermit` · this document
 now describes what exists, with the measured facts that shaped it. Sections marked **not built** are deferred, not
 forgotten.
 
@@ -86,6 +86,15 @@ settlement and produced a negative age).
   - **v0.2 note (2026-12-01):** `ATR14`, `ADX14`, and `RSI14` moved from SMA-variants (`v0.1`) to true Wilder (RMA)
     smoothing across the series (`ADX_0 = mean(DX_1..DX_n)`, `ADX_t = (ADX_{t-1} * (n - 1) + DX_t) / n`). Old `v0.1`
     packs are **not comparable** with `v0.2+` packs on ADX14, RSI14, or ATR14.
+  - **v0.3 note (2026-12-02):** realised price is now `same-day close / MVRV`. The CoinMetrics feeds land a day
+    apart, so the old `latest price / latest MVRV` divided across days ($52,911 vs $52,900 on a matched day). When
+    MVRV's day has no price row the line reads `INSUFFICIENT` instead of approximating. Old packs are not
+    comparable with `v0.3+` on realised price and price/realised only.
+- **SOPR**: CoinMetrics' community tier rejects SOPR, so the pack prints that gap and then quotes a second ledger:
+  `sopr`, `asopr`, `lts_sopr`, `sts_sopr` from the `onchain` table, written by an external daily collector
+  (Blockhorizon's free charts, one completed UTC day per row). Those rows are agent-supplied: they carry their own
+  completed date, they never set `fetched_this_run`, and they never change the COMPLETE/PARTIAL badge. A newest row
+  older than 3 days prints `STALE`, and an empty series prints `none in store`.
 - **Derivatives context**: funding annualised and its percentile once 90 samples exist, OI 24h change, perp basis.
 - **Macro**: 5-day changes; BTC–SPX correlation computed from own price and SPX series; broad dollar labelled
   `DTWEXBGS — not DXY` because the two indices differ by ~20 points and would otherwise read as a false conflict.

@@ -141,9 +141,9 @@ class TestPackCarriedAndBadge(unittest.TestCase):
                 "defillama": {"ok": True, "stamp": int(now_ts), "rows": 1, "note": "ok", "extra": None},
             }
             md_ok, meta_ok = pack.build(con, all_ok)
-            self.assertEqual(meta_ok["pack_version"], "hermit v0.2")
+            self.assertEqual(meta_ok["pack_version"], "hermit v0.3")
             self.assertTrue(meta_ok["complete"])
-            self.assertIn("hermit v0.2 · COMPLETE", md_ok.splitlines()[0])
+            self.assertIn("hermit v0.3 · COMPLETE", md_ok.splitlines()[0])
             for sec in meta_ok["sections"]:
                 self.assertEqual(sec["status"], "OK")
                 self.assertTrue(sec["fetched_this_run"])
@@ -154,7 +154,7 @@ class TestPackCarriedAndBadge(unittest.TestCase):
             fred_fail["fred"] = {"ok": False, "stamp": None, "rows": 0, "note": "no FRED_API_KEY set", "extra": None}
             md_part, meta_part = pack.build(con, fred_fail)
             self.assertFalse(meta_part["complete"])
-            self.assertIn("hermit v0.2 · PARTIAL", md_part.splitlines()[0])
+            self.assertIn("hermit v0.3 · PARTIAL", md_part.splitlines()[0])
 
             by_id = {s["id"]: s for s in meta_part["sections"]}
             self.assertEqual(by_id["macro"]["status"], "CARRIED")

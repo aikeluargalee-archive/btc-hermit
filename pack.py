@@ -10,7 +10,11 @@ from datetime import datetime, timedelta, timezone
 import compute
 import store
 
-PACK_VERSION = "hermit v0.2"
+PACK_VERSION = "hermit v0.3"
+
+SOPR_SERIES = (("sopr", "SOPR", 4), ("asopr", "aSOPR", 4),
+               ("lts_sopr", "LTS", 3), ("sts_sopr", "STS", 3))
+SOPR_STALE_DAYS = 3
 
 TOLERANCE_H = {"cycle": 60.0, "structure": 3.0, "derivs": 2.0, "macro": 96.0, "flows": 48.0}
 
@@ -115,6 +119,32 @@ def section_state(sec, extras, now_ts):
 
 # ---------------------------------------------------------------- sections
 
+def day(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+
+
+def sopr_lines(con):
+    """SOPR is supplied by an external daily collector (Blockhorizon ledger), not by a run.py feeder.
+
+    It is quoted with its own completed date, it never sets fetched_this_run, and it never touches the
+    COMPLETE/PARTIAL badge: a missing or stale series is named here, not hidden in the badge.
+    """
+    latest = {}
+    for key, _label, _dp in SOPR_SERIES:
+        rows = store.series(con, "onchain", "metric", key, "value")
+        if rows:
+            latest[key] = rows[-1]
+    if not latest:
+        return ["- SOPR (Blockhorizon ledger): none in store"]
+    stamp = max(v[0] for v in latest.values())
+    vals = " · ".join(f"{label} {f(latest[k][1], dp) if k in latest else 'UNAVAILABLE'}"
+                      for k, label, dp in SOPR_SERIES)
+    age_d = (int(time.time()) - stamp) / 86400.0
+    state = (f"STALE — newest row {day(stamp)}, {age_d:.0f} days old" if age_d > SOPR_STALE_DAYS
+             else f"completed {day(stamp)}")
+    return [f"- SOPR (Blockhorizon ledger, {state}; agent-supplied, not fetched by run.py): {vals}"]
+
+
 def section_cycle(con):
     mvrv = store.series(con, "onchain", "metric", "CapMVRVCur", "value")
     px = store.series(con, "onchain", "metric", "PriceUSD", "value")
@@ -126,13 +156,19 @@ def section_cycle(con):
     if px:
         lines.append(f"- Price (CoinMetrics 1D): ${f(px[-1][1])} · 30d {chg(px)}")
         if mvrv:
-            lines.append(f"- MVRV: {f(mvrv[-1][1], 3)} · 30d {chg(mvrv)}")
-            # realised price is arithmetic, not a supplied series: realised = price / MVRV
-            realised = px[-1][1] / mvrv[-1][1] if mvrv[-1][1] else None
-            lines.append(f"- Realised price: ${f(realised)} (derived: price / MVRV — the realised-cap "
-                         f"series itself is not in the free tier)")
-            ratio = px[-1][1] / realised if realised else None
-            lines.append(f"- Price / realised: {f(ratio, 2)}x")
+            m_ts, m_val = mvrv[-1]
+            same_day = dict(px).get(m_ts)
+            lines.append(f"- MVRV: {f(m_val, 3)} · 30d {chg(mvrv)} · as of {day(m_ts)}")
+            # realised price is arithmetic, not a supplied series: realised = same-day close / MVRV.
+            # The two inputs must share a ts; the feeds land a day apart, so never divide across days.
+            if same_day and m_val:
+                realised = same_day / m_val
+                lines.append(f"- Realised price: ${f(realised)} (derived: {day(m_ts)} close / MVRV — the "
+                             f"realised-cap series itself is not in the free tier)")
+                lines.append(f"- Price / realised: {f(same_day / realised, 2)}x (same-day basis)")
+            else:
+                missing.append("same-day price for MVRV")
+                lines.append(f"- Realised price: INSUFFICIENT — no same-day price for MVRV {day(m_ts)}")
         else:
             missing.append("MVRV")
             lines.append("- MVRV: UNAVAILABLE — no rows in store")
@@ -144,8 +180,9 @@ def section_cycle(con):
         lines.append(f"- Active addresses: {f(addr[-1][1], 0)} · 30d {chg(addr)}")
     if iss:
         lines.append(f"- Issuance to miners (USD): {f(iss[-1][1], 0, '')} · 30d {chg(iss)}")
-    lines.append("- SOPR: UNAVAILABLE — the community tier rejects SOPR (measured 2026-12-01); "
-                 "not approximated from other series")
+    lines.append("- SOPR (CoinMetrics): UNAVAILABLE — the community tier rejects it (measured "
+                 "2026-12-01); not approximated from other series")
+    lines.extend(sopr_lines(con))
     lines.append(f"- History in store: {len(px)} daily rows (CoinMetrics lags ~1 day)")
     return {"id": "cycle", "title": "1 CYCLE · CoinMetrics · daily", "lines": lines,
             "stamp": stamp, "missing": missing}
