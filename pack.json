@@ -1,5 +1,5 @@
 {
-  "pack_version": "hermit v0.1",
+  "pack_version": "hermit v0.2",
   "as_of": "2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT",
   "as_of_ts": 1795996800,
   "complete": true,
@@ -7,41 +7,51 @@
     {
       "id": "cycle",
       "title": "1 CYCLE · CoinMetrics · daily",
-      "stamp": 1795996800,
-      "age_h": 40.5,
+      "stamp": 1796083200,
+      "age_h": 25.0,
       "status": "OK",
+      "fetched_this_run": true,
+      "fetched_at": 1796173237,
       "missing": []
     },
     {
       "id": "structure",
       "title": "2 STRUCTURE · own klines · 1D/4H",
-      "stamp": 1796137200,
-      "age_h": 1.5,
+      "stamp": 1796169600,
+      "age_h": 1.0,
       "status": "OK",
+      "fetched_this_run": true,
+      "fetched_at": 1796173237,
       "missing": []
     },
     {
       "id": "derivs",
       "title": "3 DERIVS · OKX + Deribit",
-      "stamp": 1796142551,
+      "stamp": 1796173225,
       "age_h": 0.0,
       "status": "OK",
+      "fetched_this_run": true,
+      "fetched_at": 1796173237,
       "missing": []
     },
     {
       "id": "macro",
       "title": "4 MACRO · FRED · daily",
       "stamp": 1795996800,
-      "age_h": 40.5,
+      "age_h": 49.0,
       "status": "OK",
+      "fetched_this_run": true,
+      "fetched_at": 1796173237,
       "missing": []
     },
     {
       "id": "flows",
       "title": "5 FLOWS · DefiLlama · daily",
-      "stamp": 1796142555,
+      "stamp": 1796173237,
       "age_h": 0.0,
       "status": "OK",
+      "fetched_this_run": true,
+      "fetched_at": 1796173237,
       "missing": [
         "ETF netflow",
         "exchange netflow",
@@ -54,13 +64,13 @@
     "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
   ],
   "store": {
-    "klines": 2010,
-    "funding": 3,
-    "open_interest": 5,
-    "macro": 288,
-    "stablecoin": 5,
-    "onchain": 2000
+    "klines": 2024,
+    "funding": 4,
+    "open_interest": 6,
+    "macro": 290,
+    "stablecoin": 6,
+    "onchain": 2001
   },
-  "built": "2026-12-01 16:29:15 UTC / 2026-12-02 00:29:15 SGT",
+  "built": "2026-12-02 01:00:37 UTC / 2026-12-02 09:00:37 SGT",
   "prompt_version": "prompt v2.0"
 }
