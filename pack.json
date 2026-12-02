@@ -8,50 +8,50 @@
       "id": "cycle",
       "title": "1 CYCLE · CoinMetrics · daily",
       "stamp": 1796083200,
-      "age_h": 35.0,
+      "age_h": 37.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796209378,
+      "fetched_at": 1796216443,
       "missing": []
     },
     {
       "id": "structure",
       "title": "2 STRUCTURE · own klines · 1D/4H",
-      "stamp": 1796205600,
+      "stamp": 1796212800,
       "age_h": 1.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796209378,
+      "fetched_at": 1796216443,
       "missing": []
     },
     {
       "id": "derivs",
       "title": "3 DERIVS · OKX + Deribit",
-      "stamp": 1796209372,
+      "stamp": 1796216423,
       "age_h": 0.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796209378,
+      "fetched_at": 1796216443,
       "missing": []
     },
     {
       "id": "macro",
       "title": "4 MACRO · FRED · daily",
       "stamp": 1795996800,
-      "age_h": 59.0,
+      "age_h": 61.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796209378,
+      "fetched_at": 1796216443,
       "missing": []
     },
     {
       "id": "flows",
       "title": "5 FLOWS · DefiLlama · daily",
-      "stamp": 1796209378,
+      "stamp": 1796216443,
       "age_h": 0.0,
       "status": "OK",
       "fetched_this_run": true,
-      "fetched_at": 1796209378,
+      "fetched_at": 1796216443,
       "missing": [
         "ETF netflow",
         "exchange netflow",
@@ -64,13 +64,13 @@
     "- Three flow inputs (ETF netflow, exchange netflow, liquidation map) have no free source; they are gaps, not zeros"
   ],
   "store": {
-    "klines": 2048,
-    "funding": 10,
-    "open_interest": 12,
+    "klines": 2053,
+    "funding": 11,
+    "open_interest": 13,
     "macro": 290,
-    "stablecoin": 12,
+    "stablecoin": 13,
     "onchain": 2005
   },
-  "built": "2026-12-02 11:02:58 UTC / 2026-12-02 19:02:58 SGT",
+  "built": "2026-12-02 13:00:43 UTC / 2026-12-02 21:00:43 SGT",
   "prompt_version": "prompt v2.0"
 }

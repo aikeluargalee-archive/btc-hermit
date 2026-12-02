@@ -1,4 +1,4 @@
-prompt v2.0 · built 2026-12-02 11:02:58 UTC / 2026-12-02 19:02:58 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
+prompt v2.0 · built 2026-12-02 13:00:43 UTC / 2026-12-02 21:00:43 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions or different engines are not comparable.
 
 # Analysis Instructions
 
@@ -27,7 +27,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 # PACK · as of 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT (oldest input) · hermit v0.3 · COMPLETE
 
 ## SOURCES
-- cycle 2026-12-01 00:00:00 UTC / 2026-12-01 08:00:00 SGT OK · structure 2026-12-02 10:00:00 UTC / 2026-12-02 18:00:00 SGT OK · derivs 2026-12-02 11:02:52 UTC / 2026-12-02 19:02:52 SGT OK · macro 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · flows 2026-12-02 11:02:58 UTC / 2026-12-02 19:02:58 SGT OK
+- cycle 2026-12-01 00:00:00 UTC / 2026-12-01 08:00:00 SGT OK · structure 2026-12-02 12:00:00 UTC / 2026-12-02 20:00:00 SGT OK · derivs 2026-12-02 13:00:23 UTC / 2026-12-02 21:00:23 SGT OK · macro 2026-11-30 00:00:00 UTC / 2026-11-30 08:00:00 SGT OK · flows 2026-12-02 13:00:43 UTC / 2026-12-02 21:00:43 SGT OK
 
 ## FLAGS
 - Any derived value says so in its own line; no derived value is presented as a measured series
@@ -50,18 +50,18 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - Distance to SMA200: -16.48%
 - ATR14 (1D): $2,825.75 · ADX14 (1D): 48.8 · RSI14 (1D): 28.4
 - Realised vol 30d (1D closes): 45.5%
-- 4H close $60,189.70 · ATR14 $1,005.30 · ADX14 15.4 · RSI14 51.0
-- 4H range (20 bars): $57,873.00 – $61,500.00 · position 64%
-- 1H close: $59,643.50 (last bar 2026-12-02 10:00:00 UTC / 2026-12-02 18:00:00 SGT)
+- 4H close $60,026.50 · ATR14 $1,016.58 · ADX14 14.5 · RSI14 49.7
+- 4H range (20 bars): $57,873.00 – $61,500.00 · position 59%
+- 1H close: $60,032.60 (last bar 2026-12-02 12:00:00 UTC / 2026-12-02 20:00:00 SGT)
 - Convention: indicators use CLOSED UTC bars only; the forming day is excluded, so they will differ from feeds that include an unfinished bar
 
 ## 3 DERIVS · OKX + Deribit
-- OKX funding (8h): +0.0085% · annualised +9.3%
-- Funding percentile: INSUFFICIENT HISTORY — 10 samples in store, need 90
-- OKX open interest: 33,753 BTC ($2.02B)
-- Deribit ATM IV (11DEC26): 47.8% · wing IV spread (0.75x put − 1.25x call, not delta-based): +27.0 vol pts
-- Deribit option OI: 371,818 contracts across all strikes
-- Perp basis vs spot: -0.036% (perp $59,705.30)
+- OKX funding (8h): +0.0100% · annualised +10.9%
+- Funding percentile: INSUFFICIENT HISTORY — 11 samples in store, need 90
+- OKX open interest: 33,854 BTC ($2.03B) · 24h -2.55%
+- Deribit ATM IV (11DEC26): 48.2% · wing IV spread (0.75x put − 1.25x call, not delta-based): +30.8 vol pts
+- Deribit option OI: 371,707 contracts across all strikes
+- Perp basis vs spot: -0.053% (perp $59,922.10)
 
 ## 4 MACRO · FRED · daily
 - US 10Y yield %: 4.93 · 5d +0.20%
@@ -72,12 +72,12 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - BTC–SPX correlation (59d, own series): +0.75
 
 ## 5 FLOWS · DefiLlama · daily
-- Stablecoin supply (pegged USD, DefiLlama): $281.44B · 7d -0.08% · 30d UNAVAILABLE — needs 31 daily rows, store has 12
+- Stablecoin supply (pegged USD, DefiLlama): $281.45B · 7d -0.07% · 30d UNAVAILABLE — needs 31 daily rows, store has 13
 - US spot ETF netflow: UNAVAILABLE — no free source (Farside blocks; providers paid). Not estimated from price.
 - Exchange netflow: UNAVAILABLE — paid source only
 - Liquidation heatmap: UNAVAILABLE — paid source only
 
 ## 6 COMPARABILITY
-- Spot across venues: AGREE — spread 0.02% · same session · coinbase $59,647.58 @ 2026-12-02 11:02:51 UTC / 2026-12-02 19:02:51 SGT · kraken $59,657.10 @ 2026-12-02 11:02:51 UTC / 2026-12-02 19:02:51 SGT
+- Spot across venues: AGREE — spread 0.06% · same session · coinbase $59,870.60 @ 2026-12-02 13:00:22 UTC / 2026-12-02 21:00:22 SGT · kraken $59,908.00 @ 2026-12-02 13:00:22 UTC / 2026-12-02 21:00:22 SGT
 - On-chain price vs venue spot: NOT COMPARABLE — CoinMetrics is a daily series lagging ~1 day; never read the difference as a premium.
 - Funding: single venue (OKX) and single definition (8h %) — nothing to compare, do not annualise across venues.
