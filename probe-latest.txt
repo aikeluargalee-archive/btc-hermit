@@ -1,19 +1,19 @@
 venue        kind           status     bytes     ms  sample
-okx          candles           200       390    195  {"code":"0","data":[["1796140800000","61028.3","61147.1","59
-okx          funding           200       524    151  {"code":"0","data":[{"formulaType":"withRate","fundingRate":
-okx          open-interest     200       189    141  {"code":"0","data":[{"instId":"BTC-USDT-SWAP","instType":"SW
-okx          ticker            200       359    154  {"code":"0","data":[{"instType":"SPOT","instId":"BTC-USDT","
-coinbase     candles           200    21,413     57  [[1796169600,59520.23,59779.72,59627.3,59751.9,278.80594347]
-coinbase     ticker            200       187     44  {"ask":"59745.24","bid":"59745.23","volume":"11547.58702912"
-kraken       ohlc              200    60,458     53  {"error":[],"result":{"XXBTZUSD":[[1785801600,"63461.8","638
-bybit        kline             403         0     55  {     error:The Amazon CloudFront distribution is configured
-bybit        funding           403         0     27  {     error:The Amazon CloudFront distribution is configured
-deribit      index             200       165    230  {"jsonrpc":"2.0","result":{"estimated_delivery_price":59745.
-deribit      book-summary      200   501,316    236  {"jsonrpc":"2.0","result":[{"high":null,"low":null,"last":0.
-defillama    stablecoins       200   591,270    103  {"peggedAssets":[{"id":"1","name":"Tether","symbol":"USDT","
-coinmetrics  community         200       670    167  {"data":[{"asset":"btc","time":"2026-11-29T00:00:00.00000000
-fred         no-key            400         0    554  {"error_code":400,"error_message":"Bad Request.  Variable ap
-binance      klines            451         0     58  {   "code": 0,   "msg": "Service unavailable from a restrict
-binance-us   klines            200       347    323  [[1796155200000,"60660.90000000","60688.69000000","59549.530
+okx          candles           200       389    366  {"code":"0","data":[["1796140800000","61028.3","61147.1","59
+okx          funding           200       524    202  {"code":"0","data":[{"formulaType":"withRate","fundingRate":
+okx          open-interest     200       189    217  {"code":"0","data":[{"instId":"BTC-USDT-SWAP","instType":"SW
+okx          ticker            200       360    223  {"code":"0","data":[{"instType":"SPOT","instId":"BTC-USDT","
+coinbase     candles           200    21,409     88  [[1796176800,59530.42,60054.19,59645.24,59636.76,321.2667773
+coinbase     ticker            200       185     46  {"ask":"59693.78","bid":"59693.77","volume":"10760.13097867"
+kraken       ohlc              200    60,459    182  {"error":[],"result":{"XXBTZUSD":[[1785801600,"63461.8","638
+bybit        kline             403         0     93  {     error:The Amazon CloudFront distribution is configured
+bybit        funding           403         0     86  {     error:The Amazon CloudFront distribution is configured
+deribit      index             200       165    195  {"jsonrpc":"2.0","result":{"estimated_delivery_price":59694.
+deribit      book-summary      200   502,155    230  {"jsonrpc":"2.0","result":[{"high":null,"low":null,"last":0.
+defillama    stablecoins       200   591,058    137  {"peggedAssets":[{"id":"1","name":"Tether","symbol":"USDT","
+coinmetrics  community         200       674    165  {"data":[{"asset":"btc","time":"2026-11-29T00:00:00.00000000
+fred         no-key            400         0   3091  {"error_code":400,"error_message":"Bad Request.  Variable ap
+binance      klines            451         0    168  {   "code": 0,   "msg": "Service unavailable from a restrict
+binance-us   klines            200       349    599  [[1796155200000,"60660.90000000","60688.69000000","59549.530
 
 12/16 reachable from this host
